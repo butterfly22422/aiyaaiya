@@ -539,9 +539,11 @@ function getDeepReport(code){
   const conflictKey = code[2] + code[1];
   const growthKey = code[0] + code[3];
   return {
-    blind:`<p>${dimMap[code[0]]}</p><p>${dimMap[code[1]]}</p><p>${dimMap[code[2]]}</p><p>${dimMap[code[3]]}</p><p><strong>深层盲点：</strong>${personalities[code].blind}</p>`,
-    best:`<p><strong>为什么会被TA吸引：</strong>你们的差异不是简单互补，而是会激活彼此缺失的关系能力。TA能补上你不擅长启动的那部分系统，但前提是你不要把差异误读成威胁。</p><p><strong>相处关键：</strong>把“我希望你变成我”改成“我需要理解你为什么这样运转”。这类组合最怕互相改造，最适合互相翻译。</p>`,
-    worst:`<p>${conflictMap[conflictKey] || "你们的冲突通常不是某一件事本身，而是两套关系操作系统同时启动：一个想要控制风险，一个想要保住感受；一个想要靠近，一个想要空间。"}</p><p><strong>修复建议：</strong>${growthMap[growthKey] || "先分清这是现实分歧、边界分歧、连接分歧，还是成长节奏分歧。不要用一个维度的答案去解决另一个维度的问题。"}</p>`
+    blind:`<p>${dimMap[code[0]]}</p><p>${dimMap[code[1]]}</p><p>${dimMap[code[2]]}</p><p>${dimMap[code[3]]}</p><p><strong>深层盲点展开：</strong>真正需要警惕的不是某一个选择，而是这四套偏好在压力下会互相放大：你越想用熟悉的方式保住安全，越可能忽略关系里另一种同样重要的需求。</p>`,
+    bestWhy:`<p><strong>为什么会被TA吸引：</strong>你们的差异不是简单互补，而是会激活彼此缺失的关系能力。TA能补上你不擅长启动的那部分系统，但前提是你不要把差异误读成威胁。</p>`,
+    bestKey:`<p><strong>相处关键：</strong>把“我希望你变成我”改成“我需要理解你为什么这样运转”。这类组合最怕互相改造，最适合互相翻译。</p>`,
+    worstDanger:`<p><strong>危险性在哪里：</strong>${conflictMap[conflictKey] || "你们的冲突通常不是某一件事本身，而是两套关系操作系统同时启动：一个想要控制风险，一个想要保住感受；一个想要靠近，一个想要空间。"}</p>`,
+    worstRepair:`<p><strong>修复建议：</strong>${growthMap[growthKey] || "先分清这是现实分歧、边界分歧、连接分歧，还是成长节奏分歧。不要用一个维度的答案去解决另一个维度的问题。"}</p>`
   };
 }
 
@@ -559,12 +561,12 @@ function unlockTeasers(){
   document.getElementById("blurBest").style.filter = "none";
   document.getElementById("blurBest").style.userSelect = "auto";
   document.getElementById("blurBest").style.pointerEvents = "auto";
-  document.getElementById("blurBest").innerHTML = `<p><strong>${bestP.name}（${p.best}）</strong>：${bestP.desc}</p>${deep.best}`;
+  document.getElementById("blurBest").innerHTML = `${deep.bestWhy}<p><strong>${bestP.name}（${p.best}）人格解析：</strong>${bestP.desc}</p>${deep.bestKey}`;
   document.getElementById("lockBest").style.display = "none";
   document.getElementById("blurWorst").style.filter = "none";
   document.getElementById("blurWorst").style.userSelect = "auto";
   document.getElementById("blurWorst").style.pointerEvents = "auto";
-  document.getElementById("blurWorst").innerHTML = `<p><strong>${worstP.name}（${p.worst}）</strong>：${worstP.desc}</p>${deep.worst}`;
+  document.getElementById("blurWorst").innerHTML = `${deep.worstDanger}<p><strong>${worstP.name}（${p.worst}）人格解析：</strong>${worstP.desc}</p>${deep.worstRepair}`;
   document.getElementById("lockWorst").style.display = "none";
 }
 

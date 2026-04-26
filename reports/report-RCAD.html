@@ -5,78 +5,242 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HLTI 精算报告 — 幕后推手</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
-body{background:#edeae6;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;display:flex;justify-content:center;padding:20px 0;}
-.report{width:375px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.08);}
-.brand{background:#2d3748;color:#fff;padding:28px 24px;text-align:center;}
-.brand-logo{font-size:20px;font-weight:300;letter-spacing:6px;margin-bottom:4px;}
-.brand-sub{font-size:11px;opacity:0.5;letter-spacing:2px;}
-.hero{padding:36px 24px 28px;text-align:center;background:linear-gradient(180deg,#f7f6f4 0%,#fff 100%);}
-.hero-name{font-size:38px;font-weight:800;color:#2d3748;letter-spacing:8px;margin-bottom:8px;}
-.hero-code{font-size:13px;color:#8fa3b8;letter-spacing:4px;margin-bottom:14px;}
-.hero-line{font-size:15px;color:#6b7b8d;font-style:italic;line-height:1.6;}
-.section{padding:22px 24px;border-top:1px solid #f0eeeb;}
-.section-label{font-size:12px;color:#8fa3b8;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
-.section-label::before,.section-label::after{content:"";flex:1;height:1px;background:#e2e0dc;}
-.section-text{font-size:14px;color:#4a5568;line-height:1.9;}
-.match-section{padding:22px 24px;border-top:1px solid #f0eeeb;}
-.match-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
-.match-tag{font-size:11px;padding:3px 10px;border-radius:20px;letter-spacing:1px;}
-.match-tag.best{background:#e6f4ea;color:#38a169;}
-.match-tag.worst{background:#fde8e8;color:#c53030;}
-.match-name{font-size:16px;font-weight:700;color:#2d3748;}
-.match-code{font-size:12px;color:#8fa3b8;margin-left:4px;}
-.match-text{font-size:13px;color:#6b7b8d;line-height:1.8;}
-.footer{background:#2d3748;color:#fff;padding:28px 24px;text-align:center;}
-.footer-cta{font-size:13px;opacity:0.7;letter-spacing:2px;margin-bottom:14px;}
-.footer-qr{width:120px;height:120px;background:#fff;border-radius:8px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;color:#8fa3b8;font-size:11px;}
-.footer-brand{font-size:11px;opacity:0.4;letter-spacing:2px;}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f0ea;color:#263238;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.page{width:100%;min-height:100vh;padding:18px 12px 28px}
+.report{width:100%;max-width:430px;margin:0 auto;background:#fff;border:1px solid rgba(38,50,56,.1);box-shadow:0 18px 50px rgba(38,50,56,.14);overflow:hidden}
+.hero{padding:30px 24px 28px;background:#263238;color:#fff}
+.brand{font-size:12px;color:#9ad5c3;margin-bottom:22px}
+.hero h1{font-size:40px;line-height:1.1;margin:0 0 8px;font-weight:800}
+.code{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:12px;color:#d7ede5;margin-bottom:16px}
+.oneliner{font-size:17px;color:#f4f0ea;margin:0}
+.summary{padding:22px 24px;background:#fff7ed;border-bottom:1px solid #eadfd2}
+.summary p{margin:0;color:#5f5146}
+.module{padding:24px;border-bottom:1px solid #ece7df}
+.module-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.module-head span{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0f766e;color:#fff;font-size:12px;font-weight:800;flex:0 0 auto}
+.module h2{font-size:22px;line-height:1.25;margin:0;color:#203036}
+.module h3{font-size:15px;margin:18px 0 6px;color:#0f766e}
+.module p{font-size:14px;margin:0 0 10px;color:#4a5560}
+.axis-grid{display:grid;gap:10px;margin-top:14px}
+.axis-card{display:grid;grid-template-columns:42px 1fr;gap:12px;padding:14px;background:#f8faf9;border:1px solid #e2e8e6;border-radius:8px}
+.axis-letter{width:42px;height:42px;border-radius:50%;background:#263238;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.axis-title{font-weight:800;color:#203036;font-size:14px}
+.axis-meta{font-size:12px;color:#8a6f4d;margin-bottom:5px}
+.script-card{padding:16px;background:#f8faf9;border-left:4px solid #0f766e;border-radius:8px}
+.script-title{font-weight:800;margin-bottom:6px;color:#203036}
+.manual-list{display:grid;gap:10px}
+.manual-item{padding:14px;border:1px solid #e6e0d8;border-radius:8px;background:#fffdf9}
+.manual-title{font-weight:800;font-size:14px;color:#203036;margin-bottom:4px}
+.match-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;padding:12px 14px;border-radius:8px}
+.match-heading span{font-size:12px;font-weight:800}
+.match-heading strong{font-size:15px}
+.match-heading.best{background:#e8f5ef;color:#047857}
+.match-heading.worst{background:#fee2e2;color:#b91c1c}
+.timeline{display:grid;gap:10px;margin-bottom:14px}
+.step{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.step span{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f59e0b;color:#fff;font-size:12px;font-weight:800}
+.advice{padding:14px;background:#fff7ed;border-radius:8px;border:1px solid #eadfd2}
+.closing{padding:28px 24px;background:#263238;color:#fff;text-align:center}
+.closing h2{font-size:24px;margin:0 0 10px}
+.closing p{font-size:15px;color:#f4f0ea;margin:0 0 18px}
+.qr{width:128px;height:128px;border-radius:10px;background:#fff;padding:8px;object-fit:contain;margin:0 auto 10px;display:block}
+.footer-note{font-size:12px;color:#a8c4bd}
+a{color:inherit}
 </style>
 </head>
 <body>
-<div class="report">
-  <div class="brand">
-    <div class="brand-logo">HLTI</div>
-    <div class="brand-sub">婚恋底层逻辑精算报告</div>
-  </div>
-  <div class="hero">
-    <div class="hero-name">幕后推手</div>
-    <div class="hero-code">RCAD</div>
-    <div class="hero-line">你永远在为别人搭舞台，却忘了自己也想上台。</div>
-  </div>
-  <div class="section">
-    <div class="section-label">底层画像</div>
-    <div class="section-text">你有掌门人的格局，又有定海神针的温度。你擅长在幕后操盘，用情感和资源同时推动关系向前。你的爱是一种赋能。</div>
-  </div>
-  <div class="section">
-    <div class="section-label">生存策略</div>
-    <div class="section-text">通过成全别人来实现自己的价值，在幕后用资源和情感双重杠杆撬动关系。</div>
-  </div>
-  <div class="section">
-    <div class="section-label">致命盲点</div>
-    <div class="section-text">你太习惯成全别人，以至于忘了问自己到底想要什么。</div>
-  </div>
-  <div class="match-section">
-    <div class="match-header">
-      <span class="match-tag best">天选之人</span>
-      <span class="match-name">摆渡人</span>
-      <span class="match-code">EIAS</span>
+<main class="page">
+  <article class="report">
+    <header class="hero">
+      <div class="brand">HLTI 婚恋底层逻辑精算报告</div>
+      <h1>幕后推手</h1>
+      <div class="code">RCAD</div>
+      <p class="oneliner">你永远在为别人搭舞台，却忘了自己也想上台。</p>
+    </header>
+
+    <section class="summary">
+      <p>R 有现实判断，C 会整合资源，A 重视连接温度，D 推动共同升级。</p>
+    </section>
+
+
+    <section class="module">
+      <div class="module-head">
+        <span>01</span>
+        <h2>你的关系操作系统</h2>
+      </div>
+
+      <p>你既有掌门人的格局，又有定海神针的温度。你擅长在幕后看见局势，也看见人心，所以常常成为关系里的隐形发动机。</p>
+      <p>通过成全别人来实现自我价值。你会给资源、给情绪、给方案、给机会，让对方变得更好。</p>
+      <div class="axis-grid">
+        <div class="axis-card">
+          <div class="axis-letter">R</div>
+          <div>
+            <div class="axis-title">R 现实风险雷达</div>
+            <div class="axis-meta">资产与欲求</div>
+            <p>你会优先确认钱、责任、资源和风险是否可控。对你来说，现实条件不是俗气，而是关系能否长期运行的地基。</p>
+          </div>
+        </div>
+        <div class="axis-card">
+          <div class="axis-letter">C</div>
+          <div>
+            <div class="axis-title">C 共同体生态</div>
+            <div class="axis-meta">边界与生态</div>
+            <p>你更容易把伴侣、原生家庭、资源、人情和长期秩序看成一张网。你擅长经营整体，也容易把太多人的期待放进自己的责任范围。</p>
+          </div>
+        </div>
+        <div class="axis-card">
+          <div class="axis-letter">A</div>
+          <div>
+            <div class="axis-title">A 连接修复</div>
+            <div class="axis-meta">危机与连接</div>
+            <p>关系出现裂缝时，你会先确认连接还在不在。你相信人先被接住，问题才有机会真正被解决。</p>
+          </div>
+        </div>
+        <div class="axis-card">
+          <div class="axis-letter">D</div>
+          <div>
+            <div class="axis-title">D 共同演化</div>
+            <div class="axis-meta">演化与终局</div>
+            <p>你需要关系持续带来新经验、新身份和新可能。长期关系如果只剩维持，你会感到生命力下降。</p>
+          </div>
+        </div></div>
+
+    </section>
+
+
+    <section class="module">
+      <div class="module-head">
+        <span>02</span>
+        <h2>你的依恋与连接模式</h2>
+      </div>
+
+      <p>你在关系裂缝里会先寻找连接、回应和被接住的感觉。这个模式并不是矫情，而是你需要确认关系还在，才有力气继续谈问题。</p><p>同时，你会自然地把关系放进共同体里处理。你不只关心两个人当下的感受，也关心整个系统能不能维持秩序。</p>
+      <p><strong>专业翻译：</strong>这里借用 EFT / 依恋视角，但不把你诊断成某种类型。它描述的是你在压力下会先修复事实，还是先修复连接。</p>
+
+    </section>
+
+
+    <section class="module">
+      <div class="module-head">
+        <span>03</span>
+        <h2>你的典型冲突剧本</h2>
+      </div>
+
+
+    <div class="script-card">
+      <div class="script-title">追问连接</div>
+      <p>你会主动靠近、解释、修复和照顾关系氛围。你最怕的不是吵架，而是连接断掉后没人回来。</p>
+      <p><strong>冲突预警：</strong>高危时容易形成追问-退缩循环：你越想谈，对方越退；对方越退，你越焦虑。</p>
+      <p><strong>修复方向：</strong>你的关系修复要从“变化里有落点”开始。成长不是持续折腾，而是把新经验变成共同目标，而不是单方面推动。</p>
     </div>
-    <div class="match-text">摆渡人是唯一能“看见”你的人。你们都习惯为别人付出，但摆渡人的共情力能穿透你的“幕后”角色，看到你藏起来的需求。你们是“两个给予者终于学会了接受”——前提是你们都愿意先停下来。</div>
-  </div>
-  <div class="match-section">
-    <div class="match-header">
-      <span class="match-tag worst">高危人格</span>
-      <span class="match-name">孤岛堡垒</span>
-      <span class="match-code">RILS</span>
+      <p><strong>关系预警：</strong>如果冲突里反复出现批评、防御、轻蔑或冷处理，问题就已经不只是某件事，而是你们的修复系统失灵了。</p>
+
+    </section>
+
+
+    <section class="module">
+      <div class="module-head">
+        <span>04</span>
+        <h2>你的亲密关系盲区</h2>
+      </div>
+
+      <h3>致命盲点结论</h3>
+      <p>你太习惯成全别人，以至于忘了问自己到底想要什么。你会把“对方成长了”误认成“我也被满足了”。</p>
+      <h3>深层盲点展开</h3>
+      <p>你属于高投入、高调度、高共情类型。你最容易陷入的不是冷漠关系，而是“我为你做了这么多，你却没有真正看见我”的失落。你的付出带着期待，只是你常常不承认。</p>
+
+    </section>
+
+
+    <section class="module">
+      <div class="module-head">
+        <span>05</span>
+        <h2>你的伴侣使用说明</h2>
+      </div>
+
+      <div class="manual-list">
+    <div class="manual-item">
+      <div class="manual-title">谈钱和风险</div>
+      <p>和你谈钱、家庭责任或重大计划时，最好先把事实、预算、风险和底线说清楚。</p>
     </div>
-    <div class="match-text">孤岛堡垒不需要你的赋能，也不会回应你的情感投入。你越想推动TA，TA越往后退。你会觉得自己的价值被否定，TA会觉得你在入侵。</div>
-  </div>
-  <div class="footer">
-    <div class="footer-cta">扫码测你的婚恋底层代码</div>
-    <img class="footer-qr" src="qrcode.png" style="width:120px;height:120px;border-radius:8px;">
-    <div class="footer-brand">HLTI 婚恋底层逻辑精算系统</div>
-  </div>
-</div>
+    <div class="manual-item">
+      <div class="manual-title">谈家庭和边界</div>
+      <p>和你讨论家庭边界时，不要只说“这是我的事”，也要说明这个决定如何保护你们共同的生活。</p>
+    </div>
+    <div class="manual-item">
+      <div class="manual-title">吵架和修复</div>
+      <p>和你吵架后，不要只讲道理。先表达在乎、先恢复连接，你才更愿意继续谈问题。</p>
+    </div>
+    <div class="manual-item">
+      <div class="manual-title">长期计划</div>
+      <p>稳定不能只靠重复。你需要共同目标、共同体验和共同升级，来确认关系还在生长。</p>
+    </div></div>
+      <p><strong>共同压力提醒：</strong>钱、父母、异地、失业、育儿和照料都不是单人事件。真正成熟的关系，要把压力变成两个人共同识别、共同分担、共同修复的任务。</p>
+
+    </section>
+
+
+    <section class="module">
+      <div class="module-head">
+        <span>06</span>
+        <h2>最适配人格深度解析</h2>
+      </div>
+
+    <div class="match-heading best">
+      <span>天选之人</span>
+      <strong>摆渡人 EIAS</strong>
+    </div>
+    <h3>为什么你会被 TA 吸引</h3>
+    <p>TA 能看见你藏在幕后的人。你们都习惯给予，但 TA 的共情能逼你停下来承认自己也需要被照顾。</p>
+    <h3>TA 的人格解析</h3>
+    <p>你是最温暖的存在。你能感到别人的痛苦，也习惯主动靠近、理解、安慰和陪伴。</p>
+    <h3>相处关键</h3>
+    <p>真正互补不等于自动合拍。你们要练习把差异翻译成各自想保护的东西：一个人可能在保护现实，一个人在保护感受；一个人在保护边界，一个人在保护连接。</p>
+    </section>
+
+
+    <section class="module">
+      <div class="module-head">
+        <span>07</span>
+        <h2>高危人格避雷图谱</h2>
+      </div>
+
+    <div class="match-heading worst">
+      <span>高危人格</span>
+      <strong>孤岛堡垒 RILS</strong>
+    </div>
+    <h3>危险性在哪里</h3>
+    <p>TA 不需要你的赋能，也不愿意让你进入边界。你越想帮，TA 越防御，最后你会觉得自己的价值被否定。</p>
+    <h3>TA 的人格解析</h3>
+    <p>你是最难被攻破的类型。经济独立、边界清晰、情绪自持，你不喜欢把人生安全感交到别人手里。</p>
+    <h3>早期识别信号</h3>
+    <p>早期信号是：你发现自己一直在解释、证明、等待或消耗，却很少真的变得更安心。遇到这种状态，不要急着判定谁对谁错，先看这段关系是否长期触发你的核心防御。</p>
+    </section>
+
+
+    <section class="module">
+      <div class="module-head">
+        <span>08</span>
+        <h2>30 天修复建议</h2>
+      </div>
+
+    <div class="timeline">
+      <div class="step"><span>01</span><p>第 1 周：观察自己最容易被触发的场景，记录“我当时想保护什么”。</p></div>
+      <div class="step"><span>02</span><p>第 2 周：把一次冲突拆成事实、感受、需求、请求四句话，避免直接进入指责或撤退。</p></div>
+      <div class="step"><span>03</span><p>第 3 周：和伴侣做一次共同压力盘点，把钱、家庭、时间和成长目标放到同一张纸上谈。</p></div>
+      <div class="step"><span>04</span><p>第 4 周：完成一个小型共同新体验，给关系增加新的记忆点，而不是只靠惯性维持。</p></div>
+    </div>
+    <div class="advice"><p>在给建议、给资源、给支持之前，先问自己：“这是 TA 需要的，还是我需要通过付出来确认关系？”</p></div>
+    </section>
+
+    <section class="closing">
+      <h2>结尾判词</h2>
+      <p>你不只是别人的幕后推手。你也值得拥有一个不用表现价值、也会被认真选择的位置。</p>
+      <img class="qr" src="qrcode.png" alt="HLTI 测试二维码">
+      <div class="footer-note">扫码测你的婚恋底层代码</div>
+    </section>
+  </article>
+</main>
 </body>
 </html>

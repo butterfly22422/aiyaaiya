@@ -1,123 +1,427 @@
-const fs = require('fs');
-const path = require('path');
-const dir = path.join(__dirname, 'reports');
+const fs = require("fs");
+const path = require("path");
 
-const tpl = `<!DOCTYPE html>
+const rootDir = __dirname;
+const sourcePath = path.join(rootDir, "HLTI_16型结算页面内容母版.md");
+const reportDir = path.join(rootDir, "reports");
+
+const CODES = [
+  "RCLS", "RCLD", "RCAS", "RCAD",
+  "RILS", "RILD", "RIAS", "RIAD",
+  "ECLS", "ECLD", "ECAS", "ECAD",
+  "EILS", "EILD", "EIAS", "EIAD"
+];
+
+const dimensionText = {
+  R: {
+    title: "R 现实风险雷达",
+    axis: "资产与欲求",
+    body: "你会优先确认钱、责任、资源和风险是否可控。对你来说，现实条件不是俗气，而是关系能否长期运行的地基。",
+    partner: "和你谈钱、家庭责任或重大计划时，最好先把事实、预算、风险和底线说清楚。"
+  },
+  E: {
+    title: "E 情感意义雷达",
+    axis: "资产与欲求",
+    body: "你会优先确认这件事里人有没有被理解、被看见、被站在同一边。现实当然重要，但情感意义会先进入你的判断系统。",
+    partner: "和你谈现实问题时，不能只给方案，也要先承认你的感受和这件事对关系的意义。"
+  },
+  C: {
+    title: "C 共同体生态",
+    axis: "边界与生态",
+    body: "你更容易把伴侣、原生家庭、资源、人情和长期秩序看成一张网。你擅长经营整体，也容易把太多人的期待放进自己的责任范围。",
+    partner: "和你讨论家庭边界时，不要只说“这是我的事”，也要说明这个决定如何保护你们共同的生活。"
+  },
+  I: {
+    title: "I 主权边界",
+    axis: "边界与生态",
+    body: "你需要亲密，但不喜欢亲密变成互相吞没。关系越重要，你越需要保留清晰边界、独立空间和可自我决定的余地。",
+    partner: "靠近你时要尊重许可感。不要用爱、家人或责任逼你交出边界。"
+  },
+  L: {
+    title: "L 逻辑修复",
+    axis: "危机与连接",
+    body: "关系出现裂缝时，你会先寻找事实、原因、责任和解决方案。你相信问题被说清楚，情绪才有真正的落点。",
+    partner: "和你吵架后，复盘、承认问题、给出改进计划，会比空泛安慰更容易让你放下。"
+  },
+  A: {
+    title: "A 连接修复",
+    axis: "危机与连接",
+    body: "关系出现裂缝时，你会先确认连接还在不在。你相信人先被接住，问题才有机会真正被解决。",
+    partner: "和你吵架后，不要只讲道理。先表达在乎、先恢复连接，你才更愿意继续谈问题。"
+  },
+  S: {
+    title: "S 稳态守护",
+    axis: "演化与终局",
+    body: "你重视长期、稳定、确定和可依赖。对你来说，能一起把日子过稳，本身就是关系里很高级的能力。",
+    partner: "推进变化前，需要让你看到安全垫、节奏和退路。你不是拒绝成长，而是不想拿关系基本盘去冒险。"
+  },
+  D: {
+    title: "D 共同演化",
+    axis: "演化与终局",
+    body: "你需要关系持续带来新经验、新身份和新可能。长期关系如果只剩维持，你会感到生命力下降。",
+    partner: "稳定不能只靠重复。你需要共同目标、共同体验和共同升级，来确认关系还在生长。"
+  }
+};
+
+const conflictScripts = {
+  LI: {
+    title: "退回理性堡垒",
+    body: "你越受伤，越会先把自己收回逻辑和边界里。外表看起来冷静，内在其实是在避免失控。",
+    warning: "高危时容易演变成冷处理、防御和“我先不说了”。对方若是连接型，会把你的冷静理解成撤离。"
+  },
+  LC: {
+    title: "接管局面",
+    body: "冲突一出现，你会想把事实、责任、秩序和解决方案重新排好。你不是不在乎人，而是觉得局面先稳住，情绪才不会继续扩大。",
+    warning: "高危时容易从解决问题滑向管理对方。对方会觉得自己不是被理解，而是被安排。"
+  },
+  AI: {
+    title: "想靠近但怕被吞没",
+    body: "你需要被回应，也需要保留边界。你会希望对方看见你的感受，但又不希望对方用靠近来控制你。",
+    warning: "高危时容易出现忽近忽远：一边想确认爱，一边又害怕对方越界。"
+  },
+  AC: {
+    title: "追问连接",
+    body: "你会主动靠近、解释、修复和照顾关系氛围。你最怕的不是吵架，而是连接断掉后没人回来。",
+    warning: "高危时容易形成追问-退缩循环：你越想谈，对方越退；对方越退，你越焦虑。"
+  }
+};
+
+const growthByFourthLetter = {
+  S: "你的关系修复要从“稳定里有回应”开始。稳定不是沉默忍耐，而是双方都知道怎样让关系回到可依赖状态。",
+  D: "你的关系修复要从“变化里有落点”开始。成长不是持续折腾，而是把新经验变成共同目标，而不是单方面推动。"
+};
+
+function normalizeText(text) {
+  return String(text || "")
+    .replace(/\r/g, "")
+    .replace(/[ \t]+\n/g, "\n")
+    .trim();
+}
+
+function escapeHtml(text) {
+  return normalizeText(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function paragraphs(text) {
+  const clean = normalizeText(text);
+  if (!clean) return "";
+  return clean
+    .split(/\n{2,}/)
+    .filter(Boolean)
+    .map((p) => `<p>${escapeHtml(p).replace(/\n/g, "<br>")}</p>`)
+    .join("\n");
+}
+
+function getField(block, label, stopLabels = []) {
+  const start = block.indexOf(label);
+  if (start === -1) return "";
+  const from = start + label.length;
+  let end = block.length;
+  for (const stop of stopLabels) {
+    const marker = "\n\n" + stop;
+    const index = block.indexOf(marker, from);
+    if (index !== -1 && index < end) end = index;
+  }
+  return normalizeText(block.slice(from, end));
+}
+
+function extractMatch(text) {
+  const match = normalizeText(text).match(/^([A-Z]{4})\s+([^。]+)。/);
+  if (!match) return { code: "", name: "", text: normalizeText(text) };
+  return {
+    code: match[1],
+    name: match[2],
+    text: normalizeText(text).slice(match[0].length).trim()
+  };
+}
+
+function parseSource() {
+  const md = fs.readFileSync(sourcePath, "utf8").replace(/\r/g, "");
+  const matches = [...md.matchAll(/^###\s+([A-Z]{4})\s+(.+)$/gm)]
+    .filter((match) => CODES.includes(match[1]));
+  const reports = {};
+
+  for (let i = 0; i < matches.length; i += 1) {
+    const match = matches[i];
+    const code = match[1];
+    const name = match[2].trim();
+    const start = match.index + match[0].length;
+    const nextType = matches[i + 1] ? matches[i + 1].index : md.length;
+    const nextMajor = md.indexOf("\n## ", start);
+    const end = nextMajor !== -1 && nextMajor < nextType ? nextMajor : nextType;
+    const block = md.slice(start, end);
+    const bestRaw = getField(block, "为什么会被 TA 吸引：", ["高危人格："]);
+    const worstRaw = getField(block, "危险性在哪里：", ["成长建议："]);
+    const best = extractMatch(bestRaw);
+    const worst = extractMatch(worstRaw);
+
+    reports[code] = {
+      code,
+      name,
+      oneliner: getField(block, "一句话判词：", ["底层代码："]),
+      codeSummary: getField(block, "底层代码：", ["底层画像："]),
+      portrait: getField(block, "底层画像：", ["生存策略："]),
+      strategy: getField(block, "生存策略：", ["致命盲点结论："]),
+      blindConclusion: getField(block, "致命盲点结论：", ["深层盲点展开："]),
+      blindDepth: getField(block, "深层盲点展开：", ["天选之人："]),
+      bestCode: best.code,
+      bestName: best.name,
+      bestWhy: best.text,
+      worstCode: worst.code,
+      worstName: worst.name,
+      worstDanger: worst.text,
+      growth: getField(block, "成长建议：", ["结尾判词："]),
+      closing: getField(block, "结尾判词：")
+    };
+  }
+
+  const missing = CODES.filter((code) => !reports[code]);
+  if (missing.length) {
+    throw new Error(`母版文档缺少这些人格段落：${missing.join(", ")}`);
+  }
+  return reports;
+}
+
+function renderDimensionCards(code) {
+  return code
+    .split("")
+    .map((letter) => {
+      const dim = dimensionText[letter];
+      return `
+        <div class="axis-card">
+          <div class="axis-letter">${escapeHtml(letter)}</div>
+          <div>
+            <div class="axis-title">${escapeHtml(dim.title)}</div>
+            <div class="axis-meta">${escapeHtml(dim.axis)}</div>
+            <p>${escapeHtml(dim.body)}</p>
+          </div>
+        </div>`;
+    })
+    .join("");
+}
+
+function renderPartnerManual(code) {
+  const letters = code.split("");
+  const items = [
+    { title: "谈钱和风险", body: dimensionText[letters[0]].partner },
+    { title: "谈家庭和边界", body: dimensionText[letters[1]].partner },
+    { title: "吵架和修复", body: dimensionText[letters[2]].partner },
+    { title: "长期计划", body: dimensionText[letters[3]].partner }
+  ];
+  return items.map((item) => `
+    <div class="manual-item">
+      <div class="manual-title">${escapeHtml(item.title)}</div>
+      <p>${escapeHtml(item.body)}</p>
+    </div>`).join("");
+}
+
+function renderConnectionMode(code) {
+  const repairLetter = code[2];
+  const boundaryLetter = code[1];
+  const connection = repairLetter === "L"
+    ? "你在关系裂缝里会先寻找事实、原因和解决方案。这个模式并不是冷漠，而是你需要把事情放回可理解的结构里，情绪才有地方落下。"
+    : "你在关系裂缝里会先寻找连接、回应和被接住的感觉。这个模式并不是矫情，而是你需要确认关系还在，才有力气继续谈问题。";
+  const boundary = boundaryLetter === "I"
+    ? "同时，你对边界非常敏感。别人越急着进入你的世界，你越需要确认自己还有选择权。"
+    : "同时，你会自然地把关系放进共同体里处理。你不只关心两个人当下的感受，也关心整个系统能不能维持秩序。";
+  return `<p>${escapeHtml(connection)}</p><p>${escapeHtml(boundary)}</p>`;
+}
+
+function renderConflictScript(code) {
+  const key = code[2] + code[1];
+  const script = conflictScripts[key];
+  return `
+    <div class="script-card">
+      <div class="script-title">${escapeHtml(script.title)}</div>
+      <p>${escapeHtml(script.body)}</p>
+      <p><strong>冲突预警：</strong>${escapeHtml(script.warning)}</p>
+      <p><strong>修复方向：</strong>${escapeHtml(growthByFourthLetter[code[3]])}</p>
+    </div>`;
+}
+
+function renderThirtyDayPlan(report) {
+  return `
+    <div class="timeline">
+      <div class="step"><span>01</span><p>第 1 周：观察自己最容易被触发的场景，记录“我当时想保护什么”。</p></div>
+      <div class="step"><span>02</span><p>第 2 周：把一次冲突拆成事实、感受、需求、请求四句话，避免直接进入指责或撤退。</p></div>
+      <div class="step"><span>03</span><p>第 3 周：和伴侣做一次共同压力盘点，把钱、家庭、时间和成长目标放到同一张纸上谈。</p></div>
+      <div class="step"><span>04</span><p>第 4 周：完成一个小型共同新体验，给关系增加新的记忆点，而不是只靠惯性维持。</p></div>
+    </div>
+    <div class="advice">${paragraphs(report.growth)}</div>`;
+}
+
+function renderBestSection(report, allReports) {
+  const best = allReports[report.bestCode];
+  const key = "真正互补不等于自动合拍。你们要练习把差异翻译成各自想保护的东西：一个人可能在保护现实，一个人在保护感受；一个人在保护边界，一个人在保护连接。";
+  return `
+    <div class="match-heading best">
+      <span>天选之人</span>
+      <strong>${escapeHtml(report.bestName)} ${escapeHtml(report.bestCode)}</strong>
+    </div>
+    <h3>为什么你会被 TA 吸引</h3>
+    ${paragraphs(report.bestWhy)}
+    <h3>TA 的人格解析</h3>
+    ${paragraphs(best ? best.portrait : "")}
+    <h3>相处关键</h3>
+    <p>${escapeHtml(key)}</p>`;
+}
+
+function renderWorstSection(report, allReports) {
+  const worst = allReports[report.worstCode];
+  const signal = "早期信号是：你发现自己一直在解释、证明、等待或消耗，却很少真的变得更安心。遇到这种状态，不要急着判定谁对谁错，先看这段关系是否长期触发你的核心防御。";
+  return `
+    <div class="match-heading worst">
+      <span>高危人格</span>
+      <strong>${escapeHtml(report.worstName)} ${escapeHtml(report.worstCode)}</strong>
+    </div>
+    <h3>危险性在哪里</h3>
+    ${paragraphs(report.worstDanger)}
+    <h3>TA 的人格解析</h3>
+    ${paragraphs(worst ? worst.portrait : "")}
+    <h3>早期识别信号</h3>
+    <p>${escapeHtml(signal)}</p>`;
+}
+
+function moduleHtml(number, title, body) {
+  return `
+    <section class="module">
+      <div class="module-head">
+        <span>${number}</span>
+        <h2>${escapeHtml(title)}</h2>
+      </div>
+      ${body}
+    </section>`;
+}
+
+function renderReport(report, allReports) {
+  const title = `HLTI 精算报告 — ${report.name}`;
+  const reportHtml = `
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HLTI 精算报告 — {{NAME}}</title>
+<title>${escapeHtml(title)}</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
-body{background:#edeae6;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;display:flex;justify-content:center;padding:20px 0;}
-.report{width:375px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.08);}
-.brand{background:#2d3748;color:#fff;padding:28px 24px;text-align:center;}
-.brand-logo{font-size:20px;font-weight:300;letter-spacing:6px;margin-bottom:4px;}
-.brand-sub{font-size:11px;opacity:0.5;letter-spacing:2px;}
-.hero{padding:36px 24px 28px;text-align:center;background:linear-gradient(180deg,#f7f6f4 0%,#fff 100%);}
-.hero-name{font-size:38px;font-weight:800;color:#2d3748;letter-spacing:8px;margin-bottom:8px;}
-.hero-code{font-size:13px;color:#8fa3b8;letter-spacing:4px;margin-bottom:14px;}
-.hero-line{font-size:15px;color:#6b7b8d;font-style:italic;line-height:1.6;}
-.section{padding:22px 24px;border-top:1px solid #f0eeeb;}
-.section-label{font-size:12px;color:#8fa3b8;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
-.section-label::before,.section-label::after{content:"";flex:1;height:1px;background:#e2e0dc;}
-.section-text{font-size:14px;color:#4a5568;line-height:1.9;}
-.match-section{padding:22px 24px;border-top:1px solid #f0eeeb;}
-.match-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
-.match-tag{font-size:11px;padding:3px 10px;border-radius:20px;letter-spacing:1px;}
-.match-tag.best{background:#e6f4ea;color:#38a169;}
-.match-tag.worst{background:#fde8e8;color:#c53030;}
-.match-name{font-size:16px;font-weight:700;color:#2d3748;}
-.match-code{font-size:12px;color:#8fa3b8;margin-left:4px;}
-.match-text{font-size:13px;color:#6b7b8d;line-height:1.8;}
-.footer{background:#2d3748;color:#fff;padding:28px 24px;text-align:center;}
-.footer-cta{font-size:13px;opacity:0.7;letter-spacing:2px;margin-bottom:14px;}
-.footer-qr{width:120px;height:120px;background:#fff;border-radius:8px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;color:#8fa3b8;font-size:11px;}
-.footer-brand{font-size:11px;opacity:0.4;letter-spacing:2px;}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f0ea;color:#263238;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.page{width:100%;min-height:100vh;padding:18px 12px 28px}
+.report{width:100%;max-width:430px;margin:0 auto;background:#fff;border:1px solid rgba(38,50,56,.1);box-shadow:0 18px 50px rgba(38,50,56,.14);overflow:hidden}
+.hero{padding:30px 24px 28px;background:#263238;color:#fff}
+.brand{font-size:12px;color:#9ad5c3;margin-bottom:22px}
+.hero h1{font-size:40px;line-height:1.1;margin:0 0 8px;font-weight:800}
+.code{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:12px;color:#d7ede5;margin-bottom:16px}
+.oneliner{font-size:17px;color:#f4f0ea;margin:0}
+.summary{padding:22px 24px;background:#fff7ed;border-bottom:1px solid #eadfd2}
+.summary p{margin:0;color:#5f5146}
+.module{padding:24px;border-bottom:1px solid #ece7df}
+.module-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.module-head span{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0f766e;color:#fff;font-size:12px;font-weight:800;flex:0 0 auto}
+.module h2{font-size:22px;line-height:1.25;margin:0;color:#203036}
+.module h3{font-size:15px;margin:18px 0 6px;color:#0f766e}
+.module p{font-size:14px;margin:0 0 10px;color:#4a5560}
+.axis-grid{display:grid;gap:10px;margin-top:14px}
+.axis-card{display:grid;grid-template-columns:42px 1fr;gap:12px;padding:14px;background:#f8faf9;border:1px solid #e2e8e6;border-radius:8px}
+.axis-letter{width:42px;height:42px;border-radius:50%;background:#263238;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.axis-title{font-weight:800;color:#203036;font-size:14px}
+.axis-meta{font-size:12px;color:#8a6f4d;margin-bottom:5px}
+.script-card{padding:16px;background:#f8faf9;border-left:4px solid #0f766e;border-radius:8px}
+.script-title{font-weight:800;margin-bottom:6px;color:#203036}
+.manual-list{display:grid;gap:10px}
+.manual-item{padding:14px;border:1px solid #e6e0d8;border-radius:8px;background:#fffdf9}
+.manual-title{font-weight:800;font-size:14px;color:#203036;margin-bottom:4px}
+.match-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;padding:12px 14px;border-radius:8px}
+.match-heading span{font-size:12px;font-weight:800}
+.match-heading strong{font-size:15px}
+.match-heading.best{background:#e8f5ef;color:#047857}
+.match-heading.worst{background:#fee2e2;color:#b91c1c}
+.timeline{display:grid;gap:10px;margin-bottom:14px}
+.step{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.step span{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f59e0b;color:#fff;font-size:12px;font-weight:800}
+.advice{padding:14px;background:#fff7ed;border-radius:8px;border:1px solid #eadfd2}
+.closing{padding:28px 24px;background:#263238;color:#fff;text-align:center}
+.closing h2{font-size:24px;margin:0 0 10px}
+.closing p{font-size:15px;color:#f4f0ea;margin:0 0 18px}
+.qr{width:128px;height:128px;border-radius:10px;background:#fff;padding:8px;object-fit:contain;margin:0 auto 10px;display:block}
+.footer-note{font-size:12px;color:#a8c4bd}
+a{color:inherit}
 </style>
 </head>
 <body>
-<div class="report">
-  <div class="brand">
-    <div class="brand-logo">HLTI</div>
-    <div class="brand-sub">婚恋底层逻辑精算报告</div>
-  </div>
-  <div class="hero">
-    <div class="hero-name">{{NAME}}</div>
-    <div class="hero-code">{{CODE}}</div>
-    <div class="hero-line">{{ONELINER}}</div>
-  </div>
-  <div class="section">
-    <div class="section-label">底层画像</div>
-    <div class="section-text">{{DESC}}</div>
-  </div>
-  <div class="section">
-    <div class="section-label">生存策略</div>
-    <div class="section-text">{{STRATEGY}}</div>
-  </div>
-  <div class="section">
-    <div class="section-label">致命盲点</div>
-    <div class="section-text">{{BLIND}}</div>
-  </div>
-  <div class="match-section">
-    <div class="match-header">
-      <span class="match-tag best">天选之人</span>
-      <span class="match-name">{{BEST_NAME}}</span>
-      <span class="match-code">{{BEST_CODE}}</span>
-    </div>
-    <div class="match-text">{{BEST_TEXT}}</div>
-  </div>
-  <div class="match-section">
-    <div class="match-header">
-      <span class="match-tag worst">高危人格</span>
-      <span class="match-name">{{WORST_NAME}}</span>
-      <span class="match-code">{{WORST_CODE}}</span>
-    </div>
-    <div class="match-text">{{WORST_TEXT}}</div>
-  </div>
-  <div class="footer">
-    <div class="footer-cta">扫码测你的婚恋底层代码</div>
-    <div class="footer-qr">二维码占位</div>
-    <div class="footer-brand">HLTI 婚恋底层逻辑精算系统</div>
-  </div>
-</div>
+<main class="page">
+  <article class="report">
+    <header class="hero">
+      <div class="brand">HLTI 婚恋底层逻辑精算报告</div>
+      <h1>${escapeHtml(report.name)}</h1>
+      <div class="code">${escapeHtml(report.code)}</div>
+      <p class="oneliner">${escapeHtml(report.oneliner)}</p>
+    </header>
+
+    <section class="summary">
+      ${paragraphs(report.codeSummary)}
+    </section>
+
+    ${moduleHtml("01", "你的关系操作系统", `
+      ${paragraphs(report.portrait)}
+      ${paragraphs(report.strategy)}
+      <div class="axis-grid">${renderDimensionCards(report.code)}</div>
+    `)}
+
+    ${moduleHtml("02", "你的依恋与连接模式", `
+      ${renderConnectionMode(report.code)}
+      <p><strong>专业翻译：</strong>这里借用 EFT / 依恋视角，但不把你诊断成某种类型。它描述的是你在压力下会先修复事实，还是先修复连接。</p>
+    `)}
+
+    ${moduleHtml("03", "你的典型冲突剧本", `
+      ${renderConflictScript(report.code)}
+      <p><strong>关系预警：</strong>如果冲突里反复出现批评、防御、轻蔑或冷处理，问题就已经不只是某件事，而是你们的修复系统失灵了。</p>
+    `)}
+
+    ${moduleHtml("04", "你的亲密关系盲区", `
+      <h3>致命盲点结论</h3>
+      ${paragraphs(report.blindConclusion)}
+      <h3>深层盲点展开</h3>
+      ${paragraphs(report.blindDepth)}
+    `)}
+
+    ${moduleHtml("05", "你的伴侣使用说明", `
+      <div class="manual-list">${renderPartnerManual(report.code)}</div>
+      <p><strong>共同压力提醒：</strong>钱、父母、异地、失业、育儿和照料都不是单人事件。真正成熟的关系，要把压力变成两个人共同识别、共同分担、共同修复的任务。</p>
+    `)}
+
+    ${moduleHtml("06", "最适配人格深度解析", renderBestSection(report, allReports))}
+
+    ${moduleHtml("07", "高危人格避雷图谱", renderWorstSection(report, allReports))}
+
+    ${moduleHtml("08", "30 天修复建议", renderThirtyDayPlan(report))}
+
+    <section class="closing">
+      <h2>结尾判词</h2>
+      ${paragraphs(report.closing)}
+      <img class="qr" src="qrcode.png" alt="HLTI 测试二维码">
+      <div class="footer-note">扫码测你的婚恋底层代码</div>
+    </section>
+  </article>
+</main>
 </body>
 </html>`;
-
-const all = {
-  RCLS:{name:"铁算盘",oneliner:"你不是在谈恋爱，你是在做尽调。",desc:"你用风险评估代替心动，用资产配置代替浪漫。你的安全感来自可控性——每一笔情感投入都要看到回报率。你不是不爱，你只是把爱翻译成了Excel。",strategy:"用数据和逻辑构建关系的安全网，一切决策都经过成本收益分析。",blind:"你以为算清楚就不会受伤，但感情里最致命的变量恰恰是你算不到的。",bestCode:"ECAD",bestName:"造梦师",bestText:"你缺的是“不可控的心动”，造梦师恰好是那个能让你的Excel崩溃的人。TA的感性和冒险精神能撬开你的防御系统，而你的理性和资源整合能力能帮TA把梦落地。你们是“算盘遇上了算不清的人”——这恰恰是你最需要的。",worstCode:"EILD",worstName:"旷野",worstText:"旷野不属于任何人，而你需要确定性。你越想把TA纳入你的资产负债表，TA越往外跑。你会把TA的自由解读为“不可控风险”，TA会把你的规划解读为“牢笼”。最终你算清了所有账，唯独算不出TA什么时候离开。"},
-  RCLD:{name:"掌门人",oneliner:"你要的不是伴侣，是联合创始人。",desc:"你天生是关系里的CEO——资源整合、战略规划、家族经营，你全都要管。你的爱是一种投资，你期待对方跟你一起把这个“公司”做大。",strategy:"把婚姻当事业经营，用目标管理和资源调配驱动关系向前。",blind:"你把所有人都变成了你的棋子，包括你最爱的人。",bestCode:"ECAS",bestName:"纯爱战士",bestText:"你需要一个不跟你算账的人。纯爱战士的无条件投入能软化你的控制欲，而你的战略眼光和资源能力能给TA一个安全的舞台。你负责方向，TA负责温度——前提是你别把TA的真心也当成KPI。",worstCode:"EIAS",worstName:"摆渡人",worstText:"摆渡人的共情力会让你误以为TA在配合你的战略，但TA其实只是在照顾你的情绪。当你发现TA没有野心、不想“做大做强”时，你会失望；当TA发现你的温柔都是有目的的，TA会心寒。"},
-  RCAS:{name:"定海神针",oneliner:"所有人都说你适合结婚，但没人问你累不累。",desc:"你是家族的稳定器——上能安抚长辈，下能照顾伴侣，永远是那个最靠谱的人。你的爱是一种责任，沉默、持久、不求回报。",strategy:"用“被需要”来确认自己的价值，用稳定和付出维系关系的安全感。",blind:"你把“被需要”当成了“被爱”，直到有一天你发现自己已经空了。",bestCode:"EIAD",bestName:"追光者",bestText:"追光者是最能让你“活过来”的人。TA的感性和冲动会打破你日复一日的责任循环，提醒你：你也是一个有欲望的人。而你的稳定和包容，恰好是追光者最缺的锚。你们是“灯塔和飞蛾”——只要飞蛾愿意停下来。",worstCode:"RILD",worstName:"顶级玩家",worstText:"顶级玩家会把你的付出当成理所当然，因为在TA的博弈框架里，你的“不求回报”等于“没有谈判筹码”。你越付出，TA越轻视。你会耗尽自己，TA连谢谢都不会说。"},
-  RCAD:{name:"幕后推手",oneliner:"你永远在为别人搭舞台，却忘了自己也想上台。",desc:"你有掌门人的格局，又有定海神针的温度。你擅长在幕后操盘，用情感和资源同时推动关系向前。你的爱是一种赋能。",strategy:"通过成全别人来实现自己的价值，在幕后用资源和情感双重杠杆撬动关系。",blind:"你太习惯成全别人，以至于忘了问自己到底想要什么。",bestCode:"EIAS",bestName:"摆渡人",bestText:"摆渡人是唯一能“看见”你的人。你们都习惯为别人付出，但摆渡人的共情力能穿透你的“幕后”角色，看到你藏起来的需求。你们是“两个给予者终于学会了接受”——前提是你们都愿意先停下来。",worstCode:"RILS",worstName:"孤岛堡垒",worstText:"孤岛堡垒不需要你的赋能，也不会回应你的情感投入。你越想推动TA，TA越往后退。你会觉得自己的价值被否定，TA会觉得你在入侵。"},
-  RILS:{name:"孤岛堡垒",oneliner:"你的安全感不来自任何人，这既是铠甲也是牢笼。",desc:"你是最难被攻破的类型——经济独立、情感自洽、边界清晰。你不需要任何人来完整你，但这也意味着没有人能真正走进你。",strategy:"用独立和边界感构建绝对安全区，拒绝一切可能带来失控的亲密。",blind:"你以为不依赖就不会受伤，但孤独本身就是一种慢性伤害。",bestCode:"ECAD",bestName:"造梦师",bestText:"造梦师是唯一有耐心和天真去敲你城门的人。TA不会被你的冷漠吓退，因为TA相信爱能改变一切——包括你。而你的理性和稳定，恰好是造梦师最需要的地基。你们是“堡垒遇上了不怕碰壁的人”。",worstCode:"RCAD",worstName:"幕后推手",worstText:"幕后推手会试图用资源和情感双重渗透你的边界，这会触发你最深的防御机制。你会把TA的好意解读为控制，TA会把你的拒绝解读为不领情。"},
-  RILD:{name:"顶级玩家",oneliner:"你眼里没有感情，只有筹码和赔率。",desc:"你是婚恋市场上最冷静的猎手——精准评估、快速决策、绝不恋战。你把感情当成一场博弈，而你永远要赢。",strategy:"用博弈思维经营关系，精准计算每一步的收益和风险，绝不做亏本买卖。",blind:"你赢了所有的局，却输了唯一想留住的人。",bestCode:"ECAS",bestName:"纯爱战士",bestText:"纯爱战士是你的系统漏洞。TA的无条件付出会让你的博弈框架彻底失效——你算不清一个不跟你算账的人。TA的纯粹会让你第一次怀疑：也许感情不是一场需要赢的游戏。",worstCode:"RCAS",worstName:"定海神针",worstText:"定海神针会无条件付出，但这不会让你感动，只会让你觉得“好拿捏”。你会不自觉地压榨TA的善意，直到TA被掏空。这不是博弈，这是单方面的消耗。"},
-  RIAS:{name:"守夜人",oneliner:"嘴上说不需要任何人，转头默默守了一整夜。",desc:"你是最矛盾的类型——理性告诉你要独立，本能却让你忍不住守护。你的爱是一种克制的深情，从不说出口，但全写在行动里。",strategy:"用行动代替语言，用克制代替表达，在独立的外壳下偷偷守护重要的人。",blind:"你的克制被误读为冷漠，你守护的人可能永远不知道你有多在乎。",bestCode:"ECLD",bestName:"野心家",bestText:"野心家的直接和外放恰好能破解你的克制。TA不会等你慢慢表达——TA会主动来找你、逼你说出口。而你沉默的深情，恰好是野心家在征服世界之后最想回到的港湾。你们是“沉默的守护者遇上了不肯被沉默对待的人”。",worstCode:"EILD",worstName:"旷野",worstText:"旷野和你一样沉默，但TA的沉默是因为不在乎，而你的沉默是因为太在乎。你会默默守护一个永远不会回头的人，直到你的深情变成独角戏。"},
-  RIAD:{name:"止损师",oneliner:"你的温柔自带有效期，过期自动清仓。",desc:"你能给出极致的深情，但前提是对方值得。一旦你判定这段关系的ROI为负，你会毫不犹豫地止损离场。你的爱是一种有条件的全力以赴。",strategy:"全力投入但设置止损线，一旦触发红线立刻撤退，绝不在沉没成本上纠缠。",blind:"你以为及时止损是理性，但有些感情的价值不在报表上。",bestCode:"ECLS",bestName:"体面人",bestText:"体面人的稳定和可预测性能让你的止损线一直不被触发。TA不会给你惊吓，只会给你安心。而你的深情（在有效期内）恰好是体面人最渴望的——TA活在别人的期待里太久了，需要一个真正看见TA的人。",worstCode:"EIAS",worstName:"摆渡人",worstText:"摆渡人会无限包容你，但这种包容会让你误判——你以为TA没有底线，于是不断试探。当摆渡人终于被掏空、不再回应时，你会启动止损。但这一次，离开的不是不值得的人，而是唯一真心对你的人。"},
-  ECLS:{name:"体面人",oneliner:"你活在所有人的期待里，活得很好，但不是你。",desc:"你是社会标准下的完美伴侣——顾家、体面、识大体。你的爱是一种表演，不是因为虚伪，而是因为你真的相信“应该”比“想要”更重要。",strategy:"用社会规范和他人期待作为行动指南，在“正确”的框架里寻找安全感。",blind:"你活成了所有人期待的样子，唯独不是你自己。",bestCode:"RIAD",bestName:"止损师",bestText:"止损师是唯一不会被你的“体面”骗到的人。TA看的不是你的表演，而是你的真实——因为TA只为真实的东西买单。TA的直接和果断能帮你撕掉面具，而你的稳定和周全，恰好是止损师愿意留下来的理由。",worstCode:"EILD",worstName:"旷野",worstText:"旷野会让你所有的“体面”失去意义。TA不在乎你的社会角色、你的得体表现、你精心维护的形象。你越努力表演，TA越觉得无聊。你会在TA面前第一次感到：我所有的努力都是白费的。"},
-  ECLD:{name:"野心家",oneliner:"你什么都想要，偏偏运气还不错。",desc:"你是最有野心的类型——事业要最好的，伴侣要最好的，人生要最好的。你的爱是一种征服，你需要一个配得上你野心的人。",strategy:"用野心驱动一切，在关系中追求“最优解”，不断升级自己和伴侣的人生版本。",blind:"你把“更好”当成了目的地，但它其实是一条没有终点的路。",bestCode:"RIAS",bestName:"守夜人",bestText:"守夜人是你征服世界之后最想回到的地方。TA不会跟你争，不会跟你抢，只会在你累了的时候默默守着你。TA的克制和深情，恰好能平衡你永不停歇的野心。你负责往前冲，TA负责在身后接住你。",worstCode:"RILS",worstName:"孤岛堡垒",worstText:"孤岛堡垒不会被你的野心感染，也不会配合你的人生规划。你越想拉TA一起往上走，TA越觉得你在侵犯TA的独立。你会觉得TA没有上进心，TA会觉得你太强势。"},
-  ECAS:{name:"纯爱战士",oneliner:"你的爱没有条件，但你的命有。",desc:"你是最纯粹的爱人——全身心投入、不计回报、为爱燃烧。你相信爱本身就是意义，不需要任何附加条件。",strategy:"用无条件的爱和全身心的投入来维系关系，相信真心一定能换来真心。",blind:"你的无条件付出正在被有条件的人消耗，而你还觉得是自己不够好。",bestCode:"RILD",bestName:"顶级玩家",bestText:"听起来像送羊入虎口，但这是唯一能让顶级玩家“破防”的组合。你的无条件付出会让TA的博弈框架彻底失效——TA第一次遇到一个不跟TA算账的人，会不知所措。如果TA能被你融化，这就是最强的组合；如果不能，你要学会及时离开。",worstCode:"RILD",worstName:"顶级玩家",worstText:"同一个人，既是天选也是高危。区别在于：如果顶级玩家愿意为你放下博弈思维，你们就是天选；如果TA继续把你当筹码，你就是TA的提款机。关键看TA，不看你。"},
-  ECAD:{name:"造梦师",oneliner:"你相信爱情能改变一切，一切觉得你天真。",desc:"你是最浪漫的理想主义者——你相信爱可以跨越阶层、打破规则、改变命运。你的爱是一种信仰。",strategy:"用理想和信念驱动关系，相信只要足够相爱，一切问题都能被解决。",blind:"你把“相信”当成了“事实”，但现实不会因为你的信仰而改变。",bestCode:"RILS",bestName:"孤岛堡垒",bestText:"你是唯一有耐心和天真去敲开孤岛堡垒城门的人。别人看到TA的冷漠会转身走，你会觉得“TA只是还没遇到对的人”。而TA的理性和稳定，恰好能帮你把天马行空的梦变成可执行的计划。你们是“梦想家遇上了工程师”。",worstCode:"RILD",worstName:"顶级玩家",worstText:"顶级玩家会利用你的天真。你以为TA被你的真心打动了，其实TA只是在评估你的利用价值。你的信仰在TA眼里是弱点，不是魅力。"},
-  EILS:{name:"人间清醒",oneliner:"你什么都看透了，就是不愿意看透自己。",desc:"你是最通透的类型——看得清人性、算得明利弊、守得住底线。你的爱是一种选择，经过深思熟虑的选择。",strategy:"用洞察力和边界感保护自己，只在确认安全后才投入感情。",blind:"你看透了所有人，却看不透自己为什么还是会心软。",bestCode:"RCLD",bestName:"掌门人",bestText:"掌门人是唯一不会被你“看透”吓退的人。TA的格局和野心能让你觉得“这个人值得”，而你的通透和冷静，恰好是掌门人最需要的军师。你们是“看透一切的人遇上了值得看的人”。",worstCode:"ECAD",worstName:"造梦师",worstText:"造梦师的天真会让你觉得不可理喻。你看得太清楚了，TA的每一个梦在你眼里都是漏洞。你会忍不住拆穿，TA会觉得你冷血。你们是“清醒”和“做梦”的根本冲突。"},
-  EILD:{name:"旷野",oneliner:"你不属于任何人，包括你自己。",desc:"你是最自由的灵魂——不被任何关系定义，不被任何期待束缚。你的爱是一阵风，来去自由，无法被拥有。",strategy:"用自由和流动性定义自己，拒绝一切试图固定你的力量。",blind:"你以为自由是不被束缚，但真正的自由是有能力选择留下。",bestCode:"RCAS",bestName:"定海神针",bestText:"定海神针不会追你、不会困你、不会要求你改变。TA只是在那里，像一座灯塔，你想回来的时候永远亮着。TA的稳定不是牢笼，而是你唯一愿意停靠的港湾——因为TA从不要求你停下。",worstCode:"ECLS",worstName:"体面人",worstText:"体面人需要你扮演一个“合格伴侣”的角色，而你最讨厌的就是角色。TA的社会期待会让你窒息，你的自由散漫会让TA崩溃。你们是“框架”和“反框架”的死循环。"},
-  EIAS:{name:"摆渡人",oneliner:"你渡了所有人，却没人来渡你。",desc:"你是最温暖的存在——共情力极强，永远能感受到别人的痛苦，永远是那个主动伸出手的人。你的爱是一种救赎。",strategy:"用共情和付出建立连接，通过“渡人”来确认自己存在的意义。",blind:"你一直在渡别人，却忘了自己也在河里。",bestCode:"RCAD",bestName:"幕后推手",bestText:"幕后推手是唯一能“反向渡你”的人。你们都是给予者，但幕后推手的资源整合能力意味着TA的给予不只是情感上的——TA能真正帮你解决问题，而不只是陪你哭。你们是“两个渡人的人终于渡到了彼此”。",worstCode:"RIAD",worstName:"止损师",worstText:"止损师会在你最需要TA的时候离开。你的无限包容会让TA觉得“这段关系没有风险”，于是不断试探你的底线。当你终于被掏空、无力再渡时，TA会判定你“价值归零”，然后干脆利落地止损。你渡了TA，TA清仓了你。"},
-  EIAD:{name:"追光者",oneliner:"你追的不是人，是一种感觉。",desc:"你是最感性的冒险家——追逐心动的感觉、追逐灵魂的共振、追逐那个让你觉得“活着”的瞬间。你的爱是一种瘾。",strategy:"用感觉和直觉引导关系，追逐让自己“活着”的体验，拒绝一切平淡和麻木。",blind:"你追的光可能只是海市蜃楼，而你身后那个举着灯的人，你从没回头看过。",bestCode:"RCAS",bestName:"定海神针",bestText:"定海神针是你追了一圈之后最终会回到的人。TA不会追你，不会跟你抢，只会在原地等你。TA的稳定和沉默不是无趣，而是你所有冒险之后最需要的安全感。你负责追光，TA负责留灯。",worstCode:"RCLS",worstName:"铁算盘",worstText:"铁算盘会把你的每一次心动都翻译成“不理性”。你追的感觉在TA眼里是“情绪化”，你的冒险在TA眼里是“高风险”。你会觉得TA无趣到窒息，TA会觉得你不靠谱到崩溃。"}
-};
-
-for (const [code, d] of Object.entries(all)) {
-  const html = tpl
-    .replace(/\{\{NAME\}\}/g, d.name)
-    .replace(/\{\{CODE\}\}/g, code)
-    .replace(/\{\{ONELINER\}\}/g, d.oneliner)
-    .replace(/\{\{DESC\}\}/g, d.desc)
-    .replace(/\{\{STRATEGY\}\}/g, d.strategy)
-    .replace(/\{\{BLIND\}\}/g, d.blind)
-    .replace(/\{\{BEST_CODE\}\}/g, d.bestCode)
-    .replace(/\{\{BEST_NAME\}\}/g, d.bestName)
-    .replace(/\{\{BEST_TEXT\}\}/g, d.bestText)
-    .replace(/\{\{WORST_CODE\}\}/g, d.worstCode)
-    .replace(/\{\{WORST_NAME\}\}/g, d.worstName)
-    .replace(/\{\{WORST_TEXT\}\}/g, d.worstText);
-  fs.writeFileSync(path.join(dir, 'report-' + code + '.html'), html, 'utf8');
-  console.log('OK ' + code + ' ' + d.name);
+  return reportHtml.trim().replace(/[ \t]+$/gm, "") + "\n";
 }
+
+function main() {
+  fs.mkdirSync(reportDir, { recursive: true });
+  const reports = parseSource();
+  for (const code of CODES) {
+    const report = reports[code];
+    const html = renderReport(report, reports);
+    fs.writeFileSync(path.join(reportDir, `report-${code}.html`), html, "utf8");
+    console.log(`OK ${code} ${report.name}`);
+  }
+}
+
+main();
