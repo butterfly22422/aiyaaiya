@@ -374,37 +374,40 @@ function renderExpansionModule(code) {
     ${infoCards(items)}`;
 }
 
-function renderRepairPlan(code) {
-  const letters = code.split("");
-  const items = [
-    {
-      title: "第 1 周：重写一次重大分歧",
-      body: letters[0] === "R"
-        ? "选一个钱或风险议题，写下事实、最坏情况、可承受底线，再补一列“这件事里我需要的情感回应”。"
-        : "选一个钱或风险议题，先写下自己需要被理解的感受，再补一列事实、预算和底线，让意义和现实同时在场。"
-    },
-    {
-      title: "第 2 周：画出边界地图",
-      body: letters[1] === "C"
-        ? "把一件家庭压力拆成“我的责任、你的责任、我们的责任、长辈自己的责任”，避免用爱把所有责任都揽到自己身上。"
-        : "写清三条可协商边界和三条不可协商边界，并用“我需要”表达，而不是用突然撤离表达。"
-    },
-    {
-      title: "第 3 周：建立冲突暂停规则",
-      body: letters[2] === "L"
-        ? "冲突中可以暂停，但要给回谈时间：例如“我需要 30 分钟整理，今晚 9 点继续谈”。暂停不等于消失。"
-        : "冲突中先做连接回应：例如“我还在，我想解决，只是现在很受伤”。先恢复安全感，再进入复盘。"
-    },
-    {
-      title: "第 4 周：安排一次关系升级",
-      body: letters[3] === "S"
-        ? "做一次稳定维护：共同整理预算、家务、照料或未来 3 个月计划，让关系重新回到可依赖状态。"
-        : "做一次共同新经验：一起学、一起去、一起尝试或一起完成一个小项目，让关系重新产生扩张感。"
-    }
-  ];
-  return `
-    ${theoryNote("行动原则", "这不是治疗处方，而是把理论转成可执行的关系练习：先命名压力，再保护连接，最后把差异翻译成具体行为。")}
-    ${infoCards(items)}`;
+function renderCompatibilityRanking(report, allReports) {
+  const myCode = report.code;
+  const others = CODES.filter((c) => c !== myCode);
+  const scored = others.map((code) => {
+    let dims = 0;
+    for (let i = 0; i < 4; i++) if (myCode[i] === code[i]) dims++;
+    return { code, dims };
+  });
+  scored.sort((a, b) => {
+    if (a.code === report.bestCode) return -1;
+    if (b.code === report.bestCode) return 1;
+    if (a.code === report.worstCode) return 1;
+    if (b.code === report.worstCode) return -1;
+    return b.dims - a.dims;
+  });
+  const starFull = "★";
+  const starEmpty = "☆";
+  const stars = (n) => starFull.repeat(n) + starEmpty.repeat(4 - n);
+  const items = scored.map((item, i) => {
+    const p = allReports[item.code];
+    const name = p ? p.name : item.code;
+    let tag = "";
+    if (item.code === report.bestCode) tag = '<span class="rank-tag best">天选之人</span>';
+    else if (item.code === report.worstCode) tag = '<span class="rank-tag worst">摩擦最大</span>';
+    return '\n      <div class="rank-item">' +
+      '<span class="rank-num">' + (i + 1) + '</span>' +
+      '<span class="rank-code">' + escapeHtml(item.code) + '</span>' +
+      '<span class="rank-name">' + escapeHtml(name) + '</span>' +
+      '<span class="rank-stars">' + stars(item.dims) + '</span>' +
+      tag +
+      '</div>';
+  });
+  return theoryNote("排序说明", "匹配度基于四个维度的契合程度计算。星级越高，你们的关系操作系统越接近；但差异不一定是坏事，互补型组合也可能激活彼此缺失的能力。") +
+    '\n    <div class="rank-list">' + items.join("") + '</div>';
 }
 
 function compactSystem(code) {
@@ -681,6 +684,15 @@ body{margin:0;background:#edeae6;color:#2d3748;font-family:-apple-system,BlinkMa
 .match-heading strong{font-size:15px}
 .match-heading.best{background:#e6f4ea;color:#38a169}
 .match-heading.worst{background:#fde8e8;color:#c53030}
+.rank-list{display:grid;gap:6px}
+.rank-item{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#f7f6f4;border:1px solid #e2e0dc;border-radius:8px;font-size:13px}
+.rank-num{width:22px;height:22px;border-radius:6px;background:#6b7b8d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:0 0 auto}
+.rank-code{font-weight:700;letter-spacing:2px;color:#2d3748;flex:0 0 auto}
+.rank-name{color:#4a5568;flex:1;min-width:0}
+.rank-stars{color:#d69e2e;letter-spacing:1px;flex:0 0 auto;white-space:nowrap}
+.rank-tag{font-size:11px;padding:2px 8px;border-radius:12px;letter-spacing:1px;flex:0 0 auto}
+.rank-tag.best{background:#e6f4ea;color:#38a169}
+.rank-tag.worst{background:#fde8e8;color:#c53030}
 .closing{padding:34px 30px;background:#2d3748;color:#fff;text-align:center}
 .closing h2{font-size:24px;margin:0 0 10px}
 .closing p{font-size:15px;color:#f7f6f4;margin:0 0 18px}
@@ -736,7 +748,7 @@ a{color:inherit}
 
     ${moduleHtml("09", "摩擦阻力最大组合", renderWorstSection(report, allReports))}
 
-    ${moduleHtml("10", "30 天微修复练习", renderRepairPlan(report.code))}
+    ${moduleHtml("10", "匹配度排行榜", renderCompatibilityRanking(report, allReports))}
 
     <section class="closing">
       <h2>关系回响</h2>

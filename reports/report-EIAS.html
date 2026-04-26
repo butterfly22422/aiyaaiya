@@ -48,6 +48,15 @@ body{margin:0;background:#edeae6;color:#2d3748;font-family:-apple-system,BlinkMa
 .match-heading strong{font-size:15px}
 .match-heading.best{background:#e6f4ea;color:#38a169}
 .match-heading.worst{background:#fde8e8;color:#c53030}
+.rank-list{display:grid;gap:6px}
+.rank-item{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#f7f6f4;border:1px solid #e2e0dc;border-radius:8px;font-size:13px}
+.rank-num{width:22px;height:22px;border-radius:6px;background:#6b7b8d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:0 0 auto}
+.rank-code{font-weight:700;letter-spacing:2px;color:#2d3748;flex:0 0 auto}
+.rank-name{color:#4a5568;flex:1;min-width:0}
+.rank-stars{color:#d69e2e;letter-spacing:1px;flex:0 0 auto;white-space:nowrap}
+.rank-tag{font-size:11px;padding:2px 8px;border-radius:12px;letter-spacing:1px;flex:0 0 auto}
+.rank-tag.best{background:#e6f4ea;color:#38a169}
+.rank-tag.worst{background:#fde8e8;color:#c53030}
 .closing{padding:34px 30px;background:#2d3748;color:#fff;text-align:center}
 .closing h2{font-size:24px;margin:0 0 10px}
 .closing p{font-size:15px;color:#f7f6f4;margin:0 0 18px}
@@ -458,34 +467,29 @@ a{color:inherit}
     <section class="module">
       <div class="module-head">
         <span>10</span>
-        <h2>30 天微修复练习</h2>
+        <h2>匹配度排行榜</h2>
       </div>
 
-
     <div class="theory-note">
-      <strong>行动原则</strong>
-      <p>这不是治疗处方，而是把理论转成可执行的关系练习：先命名压力，再保护连接，最后把差异翻译成具体行为。</p>
+      <strong>排序说明</strong>
+      <p>匹配度基于四个维度的契合程度计算。星级越高，你们的关系操作系统越接近；但差异不一定是坏事，互补型组合也可能激活彼此缺失的能力。</p>
     </div>
-
-    <div class="manual-list">
-
-        <div class="manual-item">
-          <div class="manual-title">第 1 周：重写一次重大分歧</div>
-          <p>选一个钱或风险议题，先写下自己需要被理解的感受，再补一列事实、预算和底线，让意义和现实同时在场。</p>
-        </div>
-        <div class="manual-item">
-          <div class="manual-title">第 2 周：画出边界地图</div>
-          <p>写清三条可协商边界和三条不可协商边界，并用“我需要”表达，而不是用突然撤离表达。</p>
-        </div>
-        <div class="manual-item">
-          <div class="manual-title">第 3 周：建立冲突暂停规则</div>
-          <p>冲突中先做连接回应：例如“我还在，我想解决，只是现在很受伤”。先恢复安全感，再进入复盘。</p>
-        </div>
-        <div class="manual-item">
-          <div class="manual-title">第 4 周：安排一次关系升级</div>
-          <p>做一次稳定维护：共同整理预算、家务、照料或未来 3 个月计划，让关系重新回到可依赖状态。</p>
-        </div>
-    </div>
+    <div class="rank-list">
+      <div class="rank-item"><span class="rank-num">1</span><span class="rank-code">RCAD</span><span class="rank-name">幕后推手</span><span class="rank-stars">★☆☆☆</span><span class="rank-tag best">天选之人</span></div>
+      <div class="rank-item"><span class="rank-num">2</span><span class="rank-code">RIAS</span><span class="rank-name">守夜人</span><span class="rank-stars">★★★☆</span></div>
+      <div class="rank-item"><span class="rank-num">3</span><span class="rank-code">ECAS</span><span class="rank-name">纯爱战士</span><span class="rank-stars">★★★☆</span></div>
+      <div class="rank-item"><span class="rank-num">4</span><span class="rank-code">EILS</span><span class="rank-name">人间清醒</span><span class="rank-stars">★★★☆</span></div>
+      <div class="rank-item"><span class="rank-num">5</span><span class="rank-code">EIAD</span><span class="rank-name">追光者</span><span class="rank-stars">★★★☆</span></div>
+      <div class="rank-item"><span class="rank-num">6</span><span class="rank-code">RCAS</span><span class="rank-name">定海神针</span><span class="rank-stars">★★☆☆</span></div>
+      <div class="rank-item"><span class="rank-num">7</span><span class="rank-code">RILS</span><span class="rank-name">孤岛堡垒</span><span class="rank-stars">★★☆☆</span></div>
+      <div class="rank-item"><span class="rank-num">8</span><span class="rank-code">ECLS</span><span class="rank-name">体面人</span><span class="rank-stars">★★☆☆</span></div>
+      <div class="rank-item"><span class="rank-num">9</span><span class="rank-code">ECAD</span><span class="rank-name">造梦师</span><span class="rank-stars">★★☆☆</span></div>
+      <div class="rank-item"><span class="rank-num">10</span><span class="rank-code">EILD</span><span class="rank-name">旷野</span><span class="rank-stars">★★☆☆</span></div>
+      <div class="rank-item"><span class="rank-num">11</span><span class="rank-code">RCLS</span><span class="rank-name">铁算盘</span><span class="rank-stars">★☆☆☆</span></div>
+      <div class="rank-item"><span class="rank-num">12</span><span class="rank-code">RILD</span><span class="rank-name">顶级玩家</span><span class="rank-stars">★☆☆☆</span></div>
+      <div class="rank-item"><span class="rank-num">13</span><span class="rank-code">ECLD</span><span class="rank-name">野心家</span><span class="rank-stars">★☆☆☆</span></div>
+      <div class="rank-item"><span class="rank-num">14</span><span class="rank-code">RCLD</span><span class="rank-name">掌门人</span><span class="rank-stars">☆☆☆☆</span></div>
+      <div class="rank-item"><span class="rank-num">15</span><span class="rank-code">RIAD</span><span class="rank-name">止损师</span><span class="rank-stars">★★☆☆</span><span class="rank-tag worst">摩擦最大</span></div></div>
     </section>
 
     <section class="closing">
