@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HLTI 精算报告 — 定海神针</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#edeae6;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;display:flex;justify-content:center;padding:20px 0;}
+.report{width:375px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.08);}
+.brand{background:#2d3748;color:#fff;padding:28px 24px;text-align:center;}
+.brand-logo{font-size:20px;font-weight:300;letter-spacing:6px;margin-bottom:4px;}
+.brand-sub{font-size:11px;opacity:0.5;letter-spacing:2px;}
+.hero{padding:36px 24px 28px;text-align:center;background:linear-gradient(180deg,#f7f6f4 0%,#fff 100%);}
+.hero-name{font-size:38px;font-weight:800;color:#2d3748;letter-spacing:8px;margin-bottom:8px;}
+.hero-code{font-size:13px;color:#8fa3b8;letter-spacing:4px;margin-bottom:14px;}
+.hero-line{font-size:15px;color:#6b7b8d;font-style:italic;line-height:1.6;}
+.section{padding:22px 24px;border-top:1px solid #f0eeeb;}
+.section-label{font-size:12px;color:#8fa3b8;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.section-label::before,.section-label::after{content:"";flex:1;height:1px;background:#e2e0dc;}
+.section-text{font-size:14px;color:#4a5568;line-height:1.9;}
+.match-section{padding:22px 24px;border-top:1px solid #f0eeeb;}
+.match-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.match-tag{font-size:11px;padding:3px 10px;border-radius:20px;letter-spacing:1px;}
+.match-tag.best{background:#e6f4ea;color:#38a169;}
+.match-tag.worst{background:#fde8e8;color:#c53030;}
+.match-name{font-size:16px;font-weight:700;color:#2d3748;}
+.match-code{font-size:12px;color:#8fa3b8;margin-left:4px;}
+.match-text{font-size:13px;color:#6b7b8d;line-height:1.8;}
+.footer{background:#2d3748;color:#fff;padding:28px 24px;text-align:center;}
+.footer-cta{font-size:13px;opacity:0.7;letter-spacing:2px;margin-bottom:14px;}
+.footer-qr{width:120px;height:120px;background:#fff;border-radius:8px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;color:#8fa3b8;font-size:11px;}
+.footer-brand{font-size:11px;opacity:0.4;letter-spacing:2px;}
+</style>
+</head>
+<body>
+<div class="report">
+  <div class="brand">
+    <div class="brand-logo">HLTI</div>
+    <div class="brand-sub">婚恋底层逻辑精算报告</div>
+  </div>
+  <div class="hero">
+    <div class="hero-name">定海神针</div>
+    <div class="hero-code">RCAS</div>
+    <div class="hero-line">所有人都说你适合结婚，但没人问你累不累。</div>
+  </div>
+  <div class="section">
+    <div class="section-label">底层画像</div>
+    <div class="section-text">你是家族的稳定器——上能安抚长辈，下能照顾伴侣，永远是那个最靠谱的人。你的爱是一种责任，沉默、持久、不求回报。</div>
+  </div>
+  <div class="section">
+    <div class="section-label">生存策略</div>
+    <div class="section-text">用“被需要”来确认自己的价值，用稳定和付出维系关系的安全感。</div>
+  </div>
+  <div class="section">
+    <div class="section-label">致命盲点</div>
+    <div class="section-text">你把“被需要”当成了“被爱”，直到有一天你发现自己已经空了。</div>
+  </div>
+  <div class="match-section">
+    <div class="match-header">
+      <span class="match-tag best">天选之人</span>
+      <span class="match-name">追光者</span>
+      <span class="match-code">EIAD</span>
+    </div>
+    <div class="match-text">追光者是最能让你“活过来”的人。TA的感性和冲动会打破你日复一日的责任循环，提醒你：你也是一个有欲望的人。而你的稳定和包容，恰好是追光者最缺的锚。你们是“灯塔和飞蛾”——只要飞蛾愿意停下来。</div>
+  </div>
+  <div class="match-section">
+    <div class="match-header">
+      <span class="match-tag worst">高危人格</span>
+      <span class="match-name">顶级玩家</span>
+      <span class="match-code">RILD</span>
+    </div>
+    <div class="match-text">顶级玩家会把你的付出当成理所当然，因为在TA的博弈框架里，你的“不求回报”等于“没有谈判筹码”。你越付出，TA越轻视。你会耗尽自己，TA连谢谢都不会说。</div>
+  </div>
+  <div class="footer">
+    <div class="footer-cta">扫码测你的婚恋底层代码</div>
+    <img class="footer-qr" src="qrcode.png" style="width:120px;height:120px;border-radius:8px;">
+    <div class="footer-brand">HLTI 婚恋底层逻辑精算系统</div>
+  </div>
+</div>
+</body>
+</html>

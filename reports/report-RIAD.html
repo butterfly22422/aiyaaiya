@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HLTI 精算报告 — 止损师</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#edeae6;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;display:flex;justify-content:center;padding:20px 0;}
+.report{width:375px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.08);}
+.brand{background:#2d3748;color:#fff;padding:28px 24px;text-align:center;}
+.brand-logo{font-size:20px;font-weight:300;letter-spacing:6px;margin-bottom:4px;}
+.brand-sub{font-size:11px;opacity:0.5;letter-spacing:2px;}
+.hero{padding:36px 24px 28px;text-align:center;background:linear-gradient(180deg,#f7f6f4 0%,#fff 100%);}
+.hero-name{font-size:38px;font-weight:800;color:#2d3748;letter-spacing:8px;margin-bottom:8px;}
+.hero-code{font-size:13px;color:#8fa3b8;letter-spacing:4px;margin-bottom:14px;}
+.hero-line{font-size:15px;color:#6b7b8d;font-style:italic;line-height:1.6;}
+.section{padding:22px 24px;border-top:1px solid #f0eeeb;}
+.section-label{font-size:12px;color:#8fa3b8;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.section-label::before,.section-label::after{content:"";flex:1;height:1px;background:#e2e0dc;}
+.section-text{font-size:14px;color:#4a5568;line-height:1.9;}
+.match-section{padding:22px 24px;border-top:1px solid #f0eeeb;}
+.match-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.match-tag{font-size:11px;padding:3px 10px;border-radius:20px;letter-spacing:1px;}
+.match-tag.best{background:#e6f4ea;color:#38a169;}
+.match-tag.worst{background:#fde8e8;color:#c53030;}
+.match-name{font-size:16px;font-weight:700;color:#2d3748;}
+.match-code{font-size:12px;color:#8fa3b8;margin-left:4px;}
+.match-text{font-size:13px;color:#6b7b8d;line-height:1.8;}
+.footer{background:#2d3748;color:#fff;padding:28px 24px;text-align:center;}
+.footer-cta{font-size:13px;opacity:0.7;letter-spacing:2px;margin-bottom:14px;}
+.footer-qr{width:120px;height:120px;background:#fff;border-radius:8px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;color:#8fa3b8;font-size:11px;}
+.footer-brand{font-size:11px;opacity:0.4;letter-spacing:2px;}
+</style>
+</head>
+<body>
+<div class="report">
+  <div class="brand">
+    <div class="brand-logo">HLTI</div>
+    <div class="brand-sub">婚恋底层逻辑精算报告</div>
+  </div>
+  <div class="hero">
+    <div class="hero-name">止损师</div>
+    <div class="hero-code">RIAD</div>
+    <div class="hero-line">你的温柔自带有效期，过期自动清仓。</div>
+  </div>
+  <div class="section">
+    <div class="section-label">底层画像</div>
+    <div class="section-text">你能给出极致的深情，但前提是对方值得。一旦你判定这段关系的ROI为负，你会毫不犹豫地止损离场。你的爱是一种有条件的全力以赴。</div>
+  </div>
+  <div class="section">
+    <div class="section-label">生存策略</div>
+    <div class="section-text">全力投入但设置止损线，一旦触发红线立刻撤退，绝不在沉没成本上纠缠。</div>
+  </div>
+  <div class="section">
+    <div class="section-label">致命盲点</div>
+    <div class="section-text">你以为及时止损是理性，但有些感情的价值不在报表上。</div>
+  </div>
+  <div class="match-section">
+    <div class="match-header">
+      <span class="match-tag best">天选之人</span>
+      <span class="match-name">体面人</span>
+      <span class="match-code">ECLS</span>
+    </div>
+    <div class="match-text">体面人的稳定和可预测性能让你的止损线一直不被触发。TA不会给你惊吓，只会给你安心。而你的深情（在有效期内）恰好是体面人最渴望的——TA活在别人的期待里太久了，需要一个真正看见TA的人。</div>
+  </div>
+  <div class="match-section">
+    <div class="match-header">
+      <span class="match-tag worst">高危人格</span>
+      <span class="match-name">摆渡人</span>
+      <span class="match-code">EIAS</span>
+    </div>
+    <div class="match-text">摆渡人会无限包容你，但这种包容会让你误判——你以为TA没有底线，于是不断试探。当摆渡人终于被掏空、不再回应时，你会启动止损。但这一次，离开的不是不值得的人，而是唯一真心对你的人。</div>
+  </div>
+  <div class="footer">
+    <div class="footer-cta">扫码测你的婚恋底层代码</div>
+    <img class="footer-qr" src="qrcode.png" style="width:120px;height:120px;border-radius:8px;">
+    <div class="footer-brand">HLTI 婚恋底层逻辑精算系统</div>
+  </div>
+</div>
+</body>
+</html>

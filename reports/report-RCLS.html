@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HLTI 精算报告 — 铁算盘</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#edeae6;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;display:flex;justify-content:center;padding:20px 0;}
+.report{width:375px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.08);}
+.brand{background:#2d3748;color:#fff;padding:28px 24px;text-align:center;}
+.brand-logo{font-size:20px;font-weight:300;letter-spacing:6px;margin-bottom:4px;}
+.brand-sub{font-size:11px;opacity:0.5;letter-spacing:2px;}
+.hero{padding:36px 24px 28px;text-align:center;background:linear-gradient(180deg,#f7f6f4 0%,#fff 100%);}
+.hero-name{font-size:38px;font-weight:800;color:#2d3748;letter-spacing:8px;margin-bottom:8px;}
+.hero-code{font-size:13px;color:#8fa3b8;letter-spacing:4px;margin-bottom:14px;}
+.hero-line{font-size:15px;color:#6b7b8d;font-style:italic;line-height:1.6;}
+.section{padding:22px 24px;border-top:1px solid #f0eeeb;}
+.section-label{font-size:12px;color:#8fa3b8;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.section-label::before,.section-label::after{content:"";flex:1;height:1px;background:#e2e0dc;}
+.section-text{font-size:14px;color:#4a5568;line-height:1.9;}
+.match-section{padding:22px 24px;border-top:1px solid #f0eeeb;}
+.match-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.match-tag{font-size:11px;padding:3px 10px;border-radius:20px;letter-spacing:1px;}
+.match-tag.best{background:#e6f4ea;color:#38a169;}
+.match-tag.worst{background:#fde8e8;color:#c53030;}
+.match-name{font-size:16px;font-weight:700;color:#2d3748;}
+.match-code{font-size:12px;color:#8fa3b8;margin-left:4px;}
+.match-text{font-size:13px;color:#6b7b8d;line-height:1.8;}
+.footer{background:#2d3748;color:#fff;padding:28px 24px;text-align:center;}
+.footer-cta{font-size:13px;opacity:0.7;letter-spacing:2px;margin-bottom:14px;}
+.footer-qr{width:120px;height:120px;background:#fff;border-radius:8px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;color:#8fa3b8;font-size:11px;}
+.footer-brand{font-size:11px;opacity:0.4;letter-spacing:2px;}
+</style>
+</head>
+<body>
+<div class="report">
+  <div class="brand">
+    <div class="brand-logo">HLTI</div>
+    <div class="brand-sub">婚恋底层逻辑精算报告</div>
+  </div>
+  <div class="hero">
+    <div class="hero-name">铁算盘</div>
+    <div class="hero-code">RCLS</div>
+    <div class="hero-line">你不是在谈恋爱，你是在做尽调。</div>
+  </div>
+  <div class="section">
+    <div class="section-label">底层画像</div>
+    <div class="section-text">你用风险评估代替心动，用资产配置代替浪漫。你的安全感来自可控性——每一笔情感投入都要看到回报率。你不是不爱，你只是把爱翻译成了Excel。</div>
+  </div>
+  <div class="section">
+    <div class="section-label">生存策略</div>
+    <div class="section-text">用数据和逻辑构建关系的安全网，一切决策都经过成本收益分析。</div>
+  </div>
+  <div class="section">
+    <div class="section-label">致命盲点</div>
+    <div class="section-text">你以为算清楚就不会受伤，但感情里最致命的变量恰恰是你算不到的。</div>
+  </div>
+  <div class="match-section">
+    <div class="match-header">
+      <span class="match-tag best">天选之人</span>
+      <span class="match-name">造梦师</span>
+      <span class="match-code">ECAD</span>
+    </div>
+    <div class="match-text">你缺的是“不可控的心动”，造梦师恰好是那个能让你的Excel崩溃的人。TA的感性和冒险精神能撬开你的防御系统，而你的理性和资源整合能力能帮TA把梦落地。你们是“算盘遇上了算不清的人”——这恰恰是你最需要的。</div>
+  </div>
+  <div class="match-section">
+    <div class="match-header">
+      <span class="match-tag worst">高危人格</span>
+      <span class="match-name">旷野</span>
+      <span class="match-code">EILD</span>
+    </div>
+    <div class="match-text">旷野不属于任何人，而你需要确定性。你越想把TA纳入你的资产负债表，TA越往外跑。你会把TA的自由解读为“不可控风险”，TA会把你的规划解读为“牢笼”。最终你算清了所有账，唯独算不出TA什么时候离开。</div>
+  </div>
+  <div class="footer">
+    <div class="footer-cta">扫码测你的婚恋底层代码</div>
+    <img class="footer-qr" src="qrcode.png" style="width:120px;height:120px;border-radius:8px;">
+    <div class="footer-brand">HLTI 婚恋底层逻辑精算系统</div>
+  </div>
+</div>
+</body>
+</html>
