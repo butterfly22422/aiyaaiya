@@ -3,6 +3,7 @@ const path = require("path");
 
 const rootDir = __dirname;
 const sourcePath = path.join(rootDir, "HLTI_16型结算页面内容母版.md");
+const webSourcePath = path.join(rootDir, "index.html");
 const reportDir = path.join(rootDir, "reports");
 
 const CODES = [
@@ -187,17 +188,61 @@ function parseSource() {
   return reports;
 }
 
+function readWebsitePersonalities() {
+  const html = fs.readFileSync(webSourcePath, "utf8");
+  const match = html.match(/const personalities = (\{[\s\S]*?\n\});/);
+  if (!match) {
+    throw new Error("index.html 中没有找到 personalities 数据");
+  }
+  return Function(`return (${match[1]});`)();
+}
+
+function applyWebsiteContent(reports) {
+  const personalities = readWebsitePersonalities();
+  for (const code of CODES) {
+    const source = personalities[code];
+    const report = reports[code];
+    if (!source || !report) continue;
+    report.name = source.name;
+    report.oneliner = source.oneliner;
+    report.portrait = source.desc;
+    report.blindConclusion = source.blind;
+    report.bestCode = source.best;
+    report.bestName = personalities[source.best] ? personalities[source.best].name : report.bestName;
+    report.worstCode = source.worst;
+    report.worstName = personalities[source.worst] ? personalities[source.worst].name : report.worstName;
+  }
+}
+
 function renderDimensionCards(code) {
+  const opposite = { R: "E", E: "R", C: "I", I: "C", L: "A", A: "L", S: "D", D: "S" };
+  const pairLabel = {
+    R: ["R 现实", "E 体验"],
+    E: ["E 体验", "R 现实"],
+    C: ["C 融合", "I 独立"],
+    I: ["I 独立", "C 融合"],
+    L: ["L 逻辑", "A 连接"],
+    A: ["A 连接", "L 逻辑"],
+    S: ["S 稳定", "D 进化"],
+    D: ["D 进化", "S 稳定"]
+  };
   return code
     .split("")
     .map((letter) => {
       const dim = dimensionText[letter];
+      const other = opposite[letter];
+      const labels = pairLabel[letter];
       return `
-        <div class="axis-card">
+        <div class="axis-card" data-left="${escapeHtml(letter)}" data-right="${escapeHtml(other)}">
           <div class="axis-letter">${escapeHtml(letter)}</div>
           <div>
             <div class="axis-title">${escapeHtml(dim.title)}</div>
             <div class="axis-meta">${escapeHtml(dim.axis)}</div>
+            <div class="axis-score">
+              <div class="axis-score-labels"><span>${escapeHtml(labels[0])}</span><span>${escapeHtml(labels[1])}</span></div>
+              <div class="axis-score-bar"><div class="axis-score-fill"></div></div>
+              <div class="axis-score-percent"></div>
+            </div>
             <p>${escapeHtml(dim.body)}</p>
           </div>
         </div>`;
@@ -242,17 +287,6 @@ function renderConflictScript(code) {
       <p><strong>冲突预警：</strong>${escapeHtml(script.warning)}</p>
       <p><strong>修复方向：</strong>${escapeHtml(growthByFourthLetter[code[3]])}</p>
     </div>`;
-}
-
-function renderThirtyDayPlan(report) {
-  return `
-    <div class="timeline">
-      <div class="step"><span>01</span><p>第 1 周：观察自己最容易被触发的场景，记录“我当时想保护什么”。</p></div>
-      <div class="step"><span>02</span><p>第 2 周：把一次冲突拆成事实、感受、需求、请求四句话，避免直接进入指责或撤退。</p></div>
-      <div class="step"><span>03</span><p>第 3 周：和伴侣做一次共同压力盘点，把钱、家庭、时间和成长目标放到同一张纸上谈。</p></div>
-      <div class="step"><span>04</span><p>第 4 周：完成一个小型共同新体验，给关系增加新的记忆点，而不是只靠惯性维持。</p></div>
-    </div>
-    <div class="advice">${paragraphs(report.growth)}</div>`;
 }
 
 function renderBestSection(report, allReports) {
@@ -309,46 +343,49 @@ function renderReport(report, allReports) {
 <title>${escapeHtml(title)}</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4f0ea;color:#263238;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
-.page{width:100%;min-height:100vh;padding:18px 12px 28px}
-.report{width:100%;max-width:430px;margin:0 auto;background:#fff;border:1px solid rgba(38,50,56,.1);box-shadow:0 18px 50px rgba(38,50,56,.14);overflow:hidden}
-.hero{padding:30px 24px 28px;background:#263238;color:#fff}
-.brand{font-size:12px;color:#9ad5c3;margin-bottom:22px}
-.hero h1{font-size:40px;line-height:1.1;margin:0 0 8px;font-weight:800}
-.code{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:12px;color:#d7ede5;margin-bottom:16px}
-.oneliner{font-size:17px;color:#f4f0ea;margin:0}
-.summary{padding:22px 24px;background:#fff7ed;border-bottom:1px solid #eadfd2}
-.summary p{margin:0;color:#5f5146}
-.module{padding:24px;border-bottom:1px solid #ece7df}
+body{margin:0;background:#edeae6;color:#2d3748;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.page{width:100%;min-height:100vh;padding:20px}
+.report{width:100%;max-width:600px;margin:0 auto;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.06);overflow:hidden}
+.hero{padding:40px 30px;background:#2d3748;color:#fff;text-align:center}
+.brand{font-size:13px;letter-spacing:2px;opacity:.62;margin-bottom:18px}
+.hero h1{font-size:36px;line-height:1.15;margin:0 0 10px;font-weight:700;letter-spacing:6px}
+.code{display:inline-flex;align-items:center;justify-content:center;padding:3px 12px;border:1px solid rgba(255,255,255,.24);border-radius:999px;font-size:13px;letter-spacing:4px;color:#dce6ee;margin-bottom:14px}
+.oneliner{font-size:14px;color:#e2e8f0;font-style:italic;margin:0}
+.module{padding:26px 30px;border-bottom:1px solid #f0eeeb}
 .module-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.module-head span{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0f766e;color:#fff;font-size:12px;font-weight:800;flex:0 0 auto}
-.module h2{font-size:22px;line-height:1.25;margin:0;color:#203036}
-.module h3{font-size:15px;margin:18px 0 6px;color:#0f766e}
-.module p{font-size:14px;margin:0 0 10px;color:#4a5560}
-.axis-grid{display:grid;gap:10px;margin-top:14px}
-.axis-card{display:grid;grid-template-columns:42px 1fr;gap:12px;padding:14px;background:#f8faf9;border:1px solid #e2e8e6;border-radius:8px}
-.axis-letter{width:42px;height:42px;border-radius:50%;background:#263238;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
-.axis-title{font-weight:800;color:#203036;font-size:14px}
-.axis-meta{font-size:12px;color:#8a6f4d;margin-bottom:5px}
-.script-card{padding:16px;background:#f8faf9;border-left:4px solid #0f766e;border-radius:8px}
-.script-title{font-weight:800;margin-bottom:6px;color:#203036}
+.module-head span{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#6b7b8d;color:#fff;font-size:12px;font-weight:700;flex:0 0 auto}
+.module h2{font-size:20px;line-height:1.3;margin:0;color:#2d3748}
+.module h3{font-size:15px;margin:18px 0 6px;color:#6b7b8d}
+.module p{font-size:14px;margin:0 0 10px;color:#4a5568}
+.axis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.axis-card{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px;background:#f7f6f4;border:1px solid #e2e0dc;border-radius:8px}
+.axis-letter{width:34px;height:34px;border-radius:8px;background:#2d3748;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.axis-title{font-weight:800;color:#2d3748;font-size:13px}
+.axis-meta{font-size:12px;color:#8fa3b8;margin-bottom:5px}
+.axis-card p{font-size:13px;line-height:1.65;margin-bottom:0}
+.axis-score{margin:8px 0 8px}
+.axis-score[hidden]{display:none}
+.axis-score-labels{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#718096;margin-bottom:4px}
+.axis-score-labels span{white-space:nowrap}
+.axis-score-bar{height:10px;background:#e2e0dc;border-radius:999px;overflow:hidden}
+.axis-score-fill{height:100%;width:0;background:linear-gradient(90deg,#6b7b8d,#8fa3b8)}
+.axis-score-percent{font-size:12px;color:#4a5568;margin-top:4px;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.axis-grid{grid-template-columns:1fr}.axis-card{grid-template-columns:34px 1fr}}
+.script-card{padding:16px;background:#f7f6f4;border-left:3px solid #6b7b8d;border-radius:8px}
+.script-title{font-weight:800;margin-bottom:6px;color:#2d3748}
 .manual-list{display:grid;gap:10px}
-.manual-item{padding:14px;border:1px solid #e6e0d8;border-radius:8px;background:#fffdf9}
-.manual-title{font-weight:800;font-size:14px;color:#203036;margin-bottom:4px}
+.manual-item{padding:14px;border:1px solid #e2e0dc;border-radius:8px;background:#fff}
+.manual-title{font-weight:800;font-size:14px;color:#2d3748;margin-bottom:4px}
 .match-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;padding:12px 14px;border-radius:8px}
 .match-heading span{font-size:12px;font-weight:800}
 .match-heading strong{font-size:15px}
-.match-heading.best{background:#e8f5ef;color:#047857}
-.match-heading.worst{background:#fee2e2;color:#b91c1c}
-.timeline{display:grid;gap:10px;margin-bottom:14px}
-.step{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
-.step span{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f59e0b;color:#fff;font-size:12px;font-weight:800}
-.advice{padding:14px;background:#fff7ed;border-radius:8px;border:1px solid #eadfd2}
-.closing{padding:28px 24px;background:#263238;color:#fff;text-align:center}
+.match-heading.best{background:#e6f4ea;color:#38a169}
+.match-heading.worst{background:#fde8e8;color:#c53030}
+.closing{padding:34px 30px;background:#2d3748;color:#fff;text-align:center}
 .closing h2{font-size:24px;margin:0 0 10px}
-.closing p{font-size:15px;color:#f4f0ea;margin:0 0 18px}
+.closing p{font-size:15px;color:#f7f6f4;margin:0 0 18px}
 .qr{width:128px;height:128px;border-radius:10px;background:#fff;padding:8px;object-fit:contain;margin:0 auto 10px;display:block}
-.footer-note{font-size:12px;color:#a8c4bd}
+.footer-note{font-size:12px;color:#cbd5e0}
 a{color:inherit}
 </style>
 </head>
@@ -361,10 +398,6 @@ a{color:inherit}
       <div class="code">${escapeHtml(report.code)}</div>
       <p class="oneliner">${escapeHtml(report.oneliner)}</p>
     </header>
-
-    <section class="summary">
-      ${paragraphs(report.codeSummary)}
-    </section>
 
     ${moduleHtml("01", "你的关系操作系统", `
       ${paragraphs(report.portrait)}
@@ -398,16 +431,37 @@ a{color:inherit}
 
     ${moduleHtml("07", "高危人格避雷图谱", renderWorstSection(report, allReports))}
 
-    ${moduleHtml("08", "30 天修复建议", renderThirtyDayPlan(report))}
-
     <section class="closing">
-      <h2>结尾判词</h2>
+      <h2>关系回响</h2>
       ${paragraphs(report.closing)}
       <img class="qr" src="qrcode.png" alt="HLTI 测试二维码">
       <div class="footer-note">扫码测你的婚恋底层代码</div>
     </section>
   </article>
 </main>
+<script>
+(function(){
+  const params = new URLSearchParams(window.location.search);
+  document.querySelectorAll(".axis-card").forEach(card => {
+    const left = card.dataset.left;
+    const right = card.dataset.right;
+    if (!left || !right) return;
+    const score = card.querySelector(".axis-score");
+    if (!params.has(left) && !params.has(right)) {
+      if (score) score.hidden = true;
+      return;
+    }
+    const leftValue = Number(params.get(left) || 0);
+    const rightValue = Number(params.get(right) || 0);
+    const total = leftValue + rightValue || 1;
+    const pct = Math.max(0, Math.min(100, Math.round(leftValue / total * 100)));
+    const fill = card.querySelector(".axis-score-fill");
+    const percent = card.querySelector(".axis-score-percent");
+    if (fill) fill.style.width = pct + "%";
+    if (percent) percent.textContent = pct + "% / " + (100 - pct) + "%";
+  });
+})();
+</script>
 </body>
 </html>`;
   return reportHtml.trim().replace(/[ \t]+$/gm, "") + "\n";
@@ -416,6 +470,7 @@ a{color:inherit}
 function main() {
   fs.mkdirSync(reportDir, { recursive: true });
   const reports = parseSource();
+  applyWebsiteContent(reports);
   for (const code of CODES) {
     const report = reports[code];
     const html = renderReport(report, reports);

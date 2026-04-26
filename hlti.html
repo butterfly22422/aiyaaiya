@@ -113,43 +113,6 @@
             margin-bottom: 15px;
             text-transform: uppercase;
         }
-        .dimension-chart {
-            padding: 25px 30px;
-            border-top: 1px solid #eee;
-        }
-        .dim-row {
-            display: grid;
-            grid-template-columns: 56px minmax(64px, 1fr) 78px 56px;
-            column-gap: 8px;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-        .dim-label {
-            min-width: 0;
-            font-size: 12px;
-            color: #718096;
-            white-space: nowrap;
-        }
-        .dim-bar {
-            width: 100%;
-            min-width: 0;
-            height: 18px;
-            background: #f0eeeb;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-        .dim-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #6b7b8d, #8fa3b8);
-            transition: width 0.5s ease;
-        }
-        .dim-percent {
-            text-align: center;
-            font-size: 12px;
-            color: #4a5568;
-            white-space: nowrap;
-            font-variant-numeric: tabular-nums;
-        }
         .pay-section {
             padding: 30px;
             background: #2d3748;
@@ -320,10 +283,6 @@
                 <div class="tag-oneliner" id="tagOneliner"></div>
                 <div class="tag-desc" id="tagDesc"></div>
             </div>
-            <div class="dimension-chart">
-                <p class="section-title">维度倾向</p>
-                <div id="dimChart"></div>
-            </div>
             <div class="teaser-section" id="teaserBlindSection">
                 <div class="teaser-label">致命盲点</div>
                 <div class="teaser-hook" id="teaserBlind"></div>
@@ -353,7 +312,7 @@
                 </div>
                 <div class="pay-or">— 或 —</div>
                 <button class="pay-btn premium" onclick="handlePay(19.9)">
-                    ¥19.9 — 直接解锁深度报告 + 3次匹配推演
+                    ¥19.9 — 查看完整报告 + 3次匹配推演
                 </button>
                 <div class="pay-detail">支付后立即查看完整报告</div>
             </div>
@@ -479,25 +438,6 @@ function showResult(){
   document.getElementById("tagOneliner").textContent = p.oneliner;
   document.getElementById("tagDesc").textContent = p.desc;
 
-  const dims = [
-    {l:"R 现实",r:"E 体验",lv:scores.R,rv:scores.E},
-    {l:"C 融合",r:"I 独立",lv:scores.C,rv:scores.I},
-    {l:"L 逻辑",r:"A 连接",lv:scores.L,rv:scores.A},
-    {l:"S 稳定",r:"D 进化",lv:scores.S,rv:scores.D}
-  ];
-  const chart = document.getElementById("dimChart");
-  chart.innerHTML = "";
-  dims.forEach(d=>{
-    const total = d.lv + d.rv || 1;
-    const pct = Math.round(d.lv/total*100);
-    chart.innerHTML += `<div class="dim-row">
-      <div class="dim-label">${d.l}</div>
-      <div class="dim-bar"><div class="dim-fill" style="width:${pct}%"></div></div>
-      <div class="dim-percent">${pct}% / ${100-pct}%</div>
-      <div class="dim-label" style="text-align:right">${d.r}</div>
-    </div>`;
-  });
-
   document.getElementById("teaserBlind").textContent = p.blind;
   const bestP = personalities[p.best];
   const worstP = personalities[p.worst];
@@ -512,11 +452,8 @@ renderQuestion();
 function handlePay(price){
   track("pay_click",{price:price});
   chances = 3;
-  document.getElementById("paySection").style.display = "none";
-  document.getElementById("merchantSection").style.display = "block";
-  document.getElementById("chanceCount").textContent = chances;
-  unlockTeasers();
   alert("模拟支付 ¥"+price+" 成功（测试环境）");
+  openFullReport();
 }
 
 function getDeepReport(code){
@@ -555,27 +492,15 @@ function getDeepReport(code){
   };
 }
 
-function unlockTeasers(){
+function buildReportUrl(code){
+  const params = new URLSearchParams();
+  ["R","E","C","I","L","A","S","D"].forEach(k=>params.set(k, scores[k]));
+  return `reports/report-${code}.html?${params.toString()}`;
+}
+
+function openFullReport(){
   const code = getCode();
-  const p = personalities[code];
-  const bestP = personalities[p.best];
-  const worstP = personalities[p.worst];
-  const deep = getDeepReport(code);
-  document.getElementById("blurBlind").style.filter = "none";
-  document.getElementById("blurBlind").style.userSelect = "auto";
-  document.getElementById("blurBlind").style.pointerEvents = "auto";
-  document.getElementById("blurBlind").innerHTML = deep.blind;
-  document.getElementById("lockBlind").style.display = "none";
-  document.getElementById("blurBest").style.filter = "none";
-  document.getElementById("blurBest").style.userSelect = "auto";
-  document.getElementById("blurBest").style.pointerEvents = "auto";
-  document.getElementById("blurBest").innerHTML = `${deep.bestWhy}<p><strong>${bestP.name}（${p.best}）人格判词：</strong>${bestP.oneliner}</p><p><strong>${bestP.name}（${p.best}）人格解析：</strong>${bestP.desc}</p>${deep.bestKey}`;
-  document.getElementById("lockBest").style.display = "none";
-  document.getElementById("blurWorst").style.filter = "none";
-  document.getElementById("blurWorst").style.userSelect = "auto";
-  document.getElementById("blurWorst").style.pointerEvents = "auto";
-  document.getElementById("blurWorst").innerHTML = `${deep.worstDanger}<p><strong>${worstP.name}（${p.worst}）人格判词：</strong>${worstP.oneliner}</p><p><strong>${worstP.name}（${p.worst}）人格解析：</strong>${worstP.desc}</p>${deep.worstRepair}`;
-  document.getElementById("lockWorst").style.display = "none";
+  window.location.href = buildReportUrl(code);
 }
 
 function backFromWechat(){

@@ -6,46 +6,49 @@
 <title>HLTI 精算报告 — 摆渡人</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4f0ea;color:#263238;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
-.page{width:100%;min-height:100vh;padding:18px 12px 28px}
-.report{width:100%;max-width:430px;margin:0 auto;background:#fff;border:1px solid rgba(38,50,56,.1);box-shadow:0 18px 50px rgba(38,50,56,.14);overflow:hidden}
-.hero{padding:30px 24px 28px;background:#263238;color:#fff}
-.brand{font-size:12px;color:#9ad5c3;margin-bottom:22px}
-.hero h1{font-size:40px;line-height:1.1;margin:0 0 8px;font-weight:800}
-.code{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:12px;color:#d7ede5;margin-bottom:16px}
-.oneliner{font-size:17px;color:#f4f0ea;margin:0}
-.summary{padding:22px 24px;background:#fff7ed;border-bottom:1px solid #eadfd2}
-.summary p{margin:0;color:#5f5146}
-.module{padding:24px;border-bottom:1px solid #ece7df}
+body{margin:0;background:#edeae6;color:#2d3748;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.page{width:100%;min-height:100vh;padding:20px}
+.report{width:100%;max-width:600px;margin:0 auto;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.06);overflow:hidden}
+.hero{padding:40px 30px;background:#2d3748;color:#fff;text-align:center}
+.brand{font-size:13px;letter-spacing:2px;opacity:.62;margin-bottom:18px}
+.hero h1{font-size:36px;line-height:1.15;margin:0 0 10px;font-weight:700;letter-spacing:6px}
+.code{display:inline-flex;align-items:center;justify-content:center;padding:3px 12px;border:1px solid rgba(255,255,255,.24);border-radius:999px;font-size:13px;letter-spacing:4px;color:#dce6ee;margin-bottom:14px}
+.oneliner{font-size:14px;color:#e2e8f0;font-style:italic;margin:0}
+.module{padding:26px 30px;border-bottom:1px solid #f0eeeb}
 .module-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.module-head span{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0f766e;color:#fff;font-size:12px;font-weight:800;flex:0 0 auto}
-.module h2{font-size:22px;line-height:1.25;margin:0;color:#203036}
-.module h3{font-size:15px;margin:18px 0 6px;color:#0f766e}
-.module p{font-size:14px;margin:0 0 10px;color:#4a5560}
-.axis-grid{display:grid;gap:10px;margin-top:14px}
-.axis-card{display:grid;grid-template-columns:42px 1fr;gap:12px;padding:14px;background:#f8faf9;border:1px solid #e2e8e6;border-radius:8px}
-.axis-letter{width:42px;height:42px;border-radius:50%;background:#263238;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
-.axis-title{font-weight:800;color:#203036;font-size:14px}
-.axis-meta{font-size:12px;color:#8a6f4d;margin-bottom:5px}
-.script-card{padding:16px;background:#f8faf9;border-left:4px solid #0f766e;border-radius:8px}
-.script-title{font-weight:800;margin-bottom:6px;color:#203036}
+.module-head span{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#6b7b8d;color:#fff;font-size:12px;font-weight:700;flex:0 0 auto}
+.module h2{font-size:20px;line-height:1.3;margin:0;color:#2d3748}
+.module h3{font-size:15px;margin:18px 0 6px;color:#6b7b8d}
+.module p{font-size:14px;margin:0 0 10px;color:#4a5568}
+.axis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.axis-card{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px;background:#f7f6f4;border:1px solid #e2e0dc;border-radius:8px}
+.axis-letter{width:34px;height:34px;border-radius:8px;background:#2d3748;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.axis-title{font-weight:800;color:#2d3748;font-size:13px}
+.axis-meta{font-size:12px;color:#8fa3b8;margin-bottom:5px}
+.axis-card p{font-size:13px;line-height:1.65;margin-bottom:0}
+.axis-score{margin:8px 0 8px}
+.axis-score[hidden]{display:none}
+.axis-score-labels{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#718096;margin-bottom:4px}
+.axis-score-labels span{white-space:nowrap}
+.axis-score-bar{height:10px;background:#e2e0dc;border-radius:999px;overflow:hidden}
+.axis-score-fill{height:100%;width:0;background:linear-gradient(90deg,#6b7b8d,#8fa3b8)}
+.axis-score-percent{font-size:12px;color:#4a5568;margin-top:4px;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.axis-grid{grid-template-columns:1fr}.axis-card{grid-template-columns:34px 1fr}}
+.script-card{padding:16px;background:#f7f6f4;border-left:3px solid #6b7b8d;border-radius:8px}
+.script-title{font-weight:800;margin-bottom:6px;color:#2d3748}
 .manual-list{display:grid;gap:10px}
-.manual-item{padding:14px;border:1px solid #e6e0d8;border-radius:8px;background:#fffdf9}
-.manual-title{font-weight:800;font-size:14px;color:#203036;margin-bottom:4px}
+.manual-item{padding:14px;border:1px solid #e2e0dc;border-radius:8px;background:#fff}
+.manual-title{font-weight:800;font-size:14px;color:#2d3748;margin-bottom:4px}
 .match-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;padding:12px 14px;border-radius:8px}
 .match-heading span{font-size:12px;font-weight:800}
 .match-heading strong{font-size:15px}
-.match-heading.best{background:#e8f5ef;color:#047857}
-.match-heading.worst{background:#fee2e2;color:#b91c1c}
-.timeline{display:grid;gap:10px;margin-bottom:14px}
-.step{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
-.step span{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f59e0b;color:#fff;font-size:12px;font-weight:800}
-.advice{padding:14px;background:#fff7ed;border-radius:8px;border:1px solid #eadfd2}
-.closing{padding:28px 24px;background:#263238;color:#fff;text-align:center}
+.match-heading.best{background:#e6f4ea;color:#38a169}
+.match-heading.worst{background:#fde8e8;color:#c53030}
+.closing{padding:34px 30px;background:#2d3748;color:#fff;text-align:center}
 .closing h2{font-size:24px;margin:0 0 10px}
-.closing p{font-size:15px;color:#f4f0ea;margin:0 0 18px}
+.closing p{font-size:15px;color:#f7f6f4;margin:0 0 18px}
 .qr{width:128px;height:128px;border-radius:10px;background:#fff;padding:8px;object-fit:contain;margin:0 auto 10px;display:block}
-.footer-note{font-size:12px;color:#a8c4bd}
+.footer-note{font-size:12px;color:#cbd5e0}
 a{color:inherit}
 </style>
 </head>
@@ -59,10 +62,6 @@ a{color:inherit}
       <p class="oneliner">你渡了所有人，却没人来渡你。</p>
     </header>
 
-    <section class="summary">
-      <p>E 先看情绪意义，I 有私人边界，A 重视连接修复，S 倾向长期陪伴。</p>
-    </section>
-
 
     <section class="module">
       <div class="module-head">
@@ -70,38 +69,58 @@ a{color:inherit}
         <h2>你的关系操作系统</h2>
       </div>
 
-      <p>你是最温暖的存在。你能感到别人的痛苦，也习惯主动靠近、理解、安慰和陪伴。</p>
+      <p>你有很强的共情力，也很擅长在别人最难的时候出现。你能感觉到对方没有说出口的疲惫、委屈和孤独，于是会主动靠近、安慰、解释、修复，让关系重新有温度。你不是没有边界，只是当别人需要你时，你常常会把自己的需求往后放。你的爱像摆渡：把别人从情绪河里接出来，却很少问自己还剩多少力气。很多人会依赖你的温柔，因为你让他们觉得被理解、被接住、被原谅。可你的危险也在这里，你太容易把照顾别人当成确认自身价值的方式。你越能理解对方，越可能替对方合理化伤害；越不愿开口求助，越没人知道你其实也在水里。你要练习把“我没事”换成真实表达。真正爱你的人，不该只等你来渡，也应该主动向你伸手。当你允许自己被照顾，温柔才不会只流向别人，也会回到你身上。</p>
       <p>通过共情和付出建立连接。你常常在别人最难的时候出现，也因此确认自己存在的价值。</p>
       <div class="axis-grid">
-        <div class="axis-card">
+        <div class="axis-card" data-left="E" data-right="R">
           <div class="axis-letter">E</div>
           <div>
             <div class="axis-title">E 情感意义雷达</div>
             <div class="axis-meta">资产与欲求</div>
+            <div class="axis-score">
+              <div class="axis-score-labels"><span>E 体验</span><span>R 现实</span></div>
+              <div class="axis-score-bar"><div class="axis-score-fill"></div></div>
+              <div class="axis-score-percent"></div>
+            </div>
             <p>你会优先确认这件事里人有没有被理解、被看见、被站在同一边。现实当然重要，但情感意义会先进入你的判断系统。</p>
           </div>
         </div>
-        <div class="axis-card">
+        <div class="axis-card" data-left="I" data-right="C">
           <div class="axis-letter">I</div>
           <div>
             <div class="axis-title">I 主权边界</div>
             <div class="axis-meta">边界与生态</div>
+            <div class="axis-score">
+              <div class="axis-score-labels"><span>I 独立</span><span>C 融合</span></div>
+              <div class="axis-score-bar"><div class="axis-score-fill"></div></div>
+              <div class="axis-score-percent"></div>
+            </div>
             <p>你需要亲密，但不喜欢亲密变成互相吞没。关系越重要，你越需要保留清晰边界、独立空间和可自我决定的余地。</p>
           </div>
         </div>
-        <div class="axis-card">
+        <div class="axis-card" data-left="A" data-right="L">
           <div class="axis-letter">A</div>
           <div>
             <div class="axis-title">A 连接修复</div>
             <div class="axis-meta">危机与连接</div>
+            <div class="axis-score">
+              <div class="axis-score-labels"><span>A 连接</span><span>L 逻辑</span></div>
+              <div class="axis-score-bar"><div class="axis-score-fill"></div></div>
+              <div class="axis-score-percent"></div>
+            </div>
             <p>关系出现裂缝时，你会先确认连接还在不在。你相信人先被接住，问题才有机会真正被解决。</p>
           </div>
         </div>
-        <div class="axis-card">
+        <div class="axis-card" data-left="S" data-right="D">
           <div class="axis-letter">S</div>
           <div>
             <div class="axis-title">S 稳态守护</div>
             <div class="axis-meta">演化与终局</div>
+            <div class="axis-score">
+              <div class="axis-score-labels"><span>S 稳定</span><span>D 进化</span></div>
+              <div class="axis-score-bar"><div class="axis-score-fill"></div></div>
+              <div class="axis-score-percent"></div>
+            </div>
             <p>你重视长期、稳定、确定和可依赖。对你来说，能一起把日子过稳，本身就是关系里很高级的能力。</p>
           </div>
         </div></div>
@@ -146,7 +165,7 @@ a{color:inherit}
       </div>
 
       <h3>致命盲点结论</h3>
-      <p>你一直在渡别人，却忘了自己也在河里。你太擅长理解别人，反而容易忽略自己已经快没有力气。</p>
+      <p>你一直在渡别人，却忘了自己也在河里。</p>
       <h3>深层盲点展开</h3>
       <p>你的依恋系统会主动修复，但你的 I 又让你不一定会明说自己需要帮助。你常常给别人很多，却只给自己很少的求救机会。</p>
 
@@ -194,7 +213,7 @@ a{color:inherit}
     <h3>为什么你会被 TA 吸引</h3>
     <p>TA 不只会陪你哭，还能真正帮你解决问题。你们都是给予者，但 TA 的资源能力能让你第一次体验被反向照顾。</p>
     <h3>TA 的人格解析</h3>
-    <p>你既有掌门人的格局，又有定海神针的温度。你擅长在幕后看见局势，也看见人心，所以常常成为关系里的隐形发动机。</p>
+    <p>你是那种既看得懂局势，也看得懂人心的人。你有现实判断力，知道关系需要资源、节奏和长期规划；同时你又很在意情绪温度，舍不得让重要的人孤立无援。很多时候，你会自动站到幕后：帮对方铺路、递资源、稳情绪、想方案，让关系和身边的人一起往前走。你的付出不是盲目的，你其实很有格局，也很会判断什么值得投入。只是你太擅长成全别人，久了会把“对方变好了”误当成“我被满足了”。你给出的支持越多，越希望有人看见你不是工具人，而是也有野心、委屈和渴望的人。你的成长课题不是少付出，而是在付出之前问清楚：这是我真的愿意，还是我害怕自己不被需要。你也值得站到舞台中央，被认真托举一次。当你敢把自己的位置说出来，关系才会从单向成全变成真正互相成就。</p>
     <h3>相处关键</h3>
     <p>真正互补不等于自动合拍。你们要练习把差异翻译成各自想保护的东西：一个人可能在保护现实，一个人在保护感受；一个人在保护边界，一个人在保护连接。</p>
     </section>
@@ -213,34 +232,41 @@ a{color:inherit}
     <h3>危险性在哪里</h3>
     <p>TA 会被你的包容惯坏，直到你耗空。等你不再能渡 TA 时，TA 可能判定关系失去价值，然后离开。</p>
     <h3>TA 的人格解析</h3>
-    <p>你能给出极致深情，但前提是对方值得。一旦你判定关系进入负收益，你会比大多数人更果断地离场。</p>
+    <p>你是热度和刀锋并存的人。你可以很深情，也可以很果断；可以在认定一个人时投入大量耐心、照顾和情绪，也可以在确认不值得后迅速抽身。你不怕爱，但你害怕把生命浪费在错误的人身上，所以你会给关系设置观察期、底线和止损点。你的清醒让你少受很多无谓的伤，也让你在混乱关系里保有体面离开的能力。问题是，你的止损线常常只写在自己心里。对方可能还以为只是低谷，你已经在评估清仓；对方还想修复，你已经把关系判成负收益。你需要区分“这段关系真的不值得”和“这段关系只是进入了难熬阶段”。成熟的止损不是突然消失，而是提前表达什么会伤害你、什么需要一起调整。值得的人，应该有机会和你共同修复，而不是只收到最终判决。愿意修复不是软弱，而是给真心一次被验证的机会。</p>
     <h3>早期识别信号</h3>
     <p>早期信号是：你发现自己一直在解释、证明、等待或消耗，却很少真的变得更安心。遇到这种状态，不要急着判定谁对谁错，先看这段关系是否长期触发你的核心防御。</p>
     </section>
 
-
-    <section class="module">
-      <div class="module-head">
-        <span>08</span>
-        <h2>30 天修复建议</h2>
-      </div>
-
-    <div class="timeline">
-      <div class="step"><span>01</span><p>第 1 周：观察自己最容易被触发的场景，记录“我当时想保护什么”。</p></div>
-      <div class="step"><span>02</span><p>第 2 周：把一次冲突拆成事实、感受、需求、请求四句话，避免直接进入指责或撤退。</p></div>
-      <div class="step"><span>03</span><p>第 3 周：和伴侣做一次共同压力盘点，把钱、家庭、时间和成长目标放到同一张纸上谈。</p></div>
-      <div class="step"><span>04</span><p>第 4 周：完成一个小型共同新体验，给关系增加新的记忆点，而不是只靠惯性维持。</p></div>
-    </div>
-    <div class="advice"><p>建立自己的“求救清单”。当你连续三次想说没事时，必须向一个可信任的人说出真实状态。</p></div>
-    </section>
-
     <section class="closing">
-      <h2>结尾判词</h2>
+      <h2>关系回响</h2>
       <p>你能接住很多人，但你不是一条永远不会枯竭的河。真正爱你的人，不会只等你来渡，也会主动向你伸手。</p>
       <img class="qr" src="qrcode.png" alt="HLTI 测试二维码">
       <div class="footer-note">扫码测你的婚恋底层代码</div>
     </section>
   </article>
 </main>
+<script>
+(function(){
+  const params = new URLSearchParams(window.location.search);
+  document.querySelectorAll(".axis-card").forEach(card => {
+    const left = card.dataset.left;
+    const right = card.dataset.right;
+    if (!left || !right) return;
+    const score = card.querySelector(".axis-score");
+    if (!params.has(left) && !params.has(right)) {
+      if (score) score.hidden = true;
+      return;
+    }
+    const leftValue = Number(params.get(left) || 0);
+    const rightValue = Number(params.get(right) || 0);
+    const total = leftValue + rightValue || 1;
+    const pct = Math.max(0, Math.min(100, Math.round(leftValue / total * 100)));
+    const fill = card.querySelector(".axis-score-fill");
+    const percent = card.querySelector(".axis-score-percent");
+    if (fill) fill.style.width = pct + "%";
+    if (percent) percent.textContent = pct + "% / " + (100 - pct) + "%";
+  });
+})();
+</script>
 </body>
 </html>
