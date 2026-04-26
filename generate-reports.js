@@ -3,7 +3,7 @@ const path = require("path");
 
 const rootDir = __dirname;
 const sourcePath = path.join(rootDir, "HLTI_16型结算页面内容母版.md");
-const webSourcePath = path.join(rootDir, "index.html");
+const webSourcePath = path.join(rootDir, "test.html");
 const reportDir = path.join(rootDir, "reports");
 const REPORT_PRODUCT_NAME = "HLTI 亲密关系操作系统报告";
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HLTI 亲密关系操作系统</title>
+    <title>HLTI 亲密关系操作系统 - 发现你的爱情人格</title>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="b521c2a2-b5be-41fa-a23f-d07b77f45073"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -12,9 +12,10 @@
             font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
             min-height: 100vh;
             padding: 20px;
+            line-height: 1.7;
         }
         .container {
-            max-width: 600px;
+            max-width: 700px;
             margin: 0 auto;
             background: #fff;
             border-radius: 12px;
@@ -22,525 +23,202 @@
             box-shadow: 0 4px 20px rgba(0,0,0,0.06);
         }
         .header {
-            background: #2d3748;
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
             color: #fff;
-            padding: 40px 30px;
+            padding: 50px 40px;
             text-align: center;
         }
         .header h1 {
-            font-size: 28px;
+            font-size: 32px;
             font-weight: 300;
-            letter-spacing: 6px;
-            margin-bottom: 10px;
-        }
-        .header p {
-            font-size: 13px;
-            opacity: 0.6;
-            letter-spacing: 2px;
-        }
-        .progress-bar { height: 3px; background: #e2e0dc; }
-        .progress-fill {
-            height: 100%;
-            background: #6b7b8d;
-            transition: width 0.3s ease;
-        }
-        .question-area { padding: 30px; }
-        .question-num {
-            color: #6b7b8d;
-            font-size: 13px;
+            letter-spacing: 8px;
             margin-bottom: 15px;
-            letter-spacing: 1px;
         }
-        .question-text {
-            font-size: 17px;
-            color: #2d3748;
-            line-height: 1.7;
+        .header .subtitle {
+            font-size: 16px;
+            opacity: 0.85;
+            letter-spacing: 2px;
             margin-bottom: 25px;
         }
-        .options { display: flex; flex-direction: column; gap: 12px; }
-        .option-btn {
-            padding: 16px 18px;
-            border: 1.5px solid #e2e0dc;
-            background: #fff;
-            border-radius: 8px;
+        .header .tagline {
             font-size: 14px;
-            line-height: 1.6;
-            cursor: pointer;
-            transition: all 0.2s;
-            text-align: left;
-            color: #4a5568;
-        }
-        .option-btn:hover {
-            border-color: #6b7b8d;
-            background: #f7f6f4;
-        }
-        .result-area { display: none; }
-        .result-header {
-            text-align: center;
-            padding: 40px 30px;
-            background: #f7f6f4;
-        }
-        .tag-code {
-            font-size: 13px;
-            color: #8fa3b8;
-            letter-spacing: 4px;
-            margin: 15px 0 8px;
-        }
-        .tag-name {
-            font-size: 36px;
-            color: #2d3748;
-            margin-bottom: 10px;
-            font-weight: 700;
-            letter-spacing: 6px;
-        }
-        .tag-oneliner {
-            font-size: 14px;
-            color: #718096;
+            opacity: 0.7;
             font-style: italic;
-            margin-bottom: 15px;
         }
-        .tag-desc {
-            font-size: 14px;
-            color: #4a5568;
-            line-height: 1.8;
-            text-align: left;
-            padding: 0 10px;
+        .content {
+            padding: 45px 40px;
+        }
+        .section {
+            margin-bottom: 45px;
+        }
+        .section:last-child {
+            margin-bottom: 0;
         }
         .section-title {
-            font-size: 14px;
-            color: #6b7b8d;
-            letter-spacing: 2px;
-            margin-bottom: 15px;
-            text-transform: uppercase;
-        }
-        .pay-section {
-            padding: 30px;
-            background: #2d3748;
-            color: #fff;
-        }
-        .pay-title {
-            font-size: 16px;
-            margin-bottom: 8px;
-            text-align: center;
-            letter-spacing: 2px;
-        }
-        .pay-subtitle {
-            font-size: 12px;
-            opacity: 0.6;
-            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d3748;
             margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e0dc;
         }
-        .pay-btn {
-            display: block;
-            width: 100%;
-            padding: 14px;
-            margin-bottom: 10px;
-            border: none;
-            border-radius: 8px;
+        .section-content {
             font-size: 15px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .pay-btn.basic { background: #fff; color: #2d3748; }
-        .pay-btn.premium { background: #6b7b8d; color: #fff; }
-        .pay-btn:hover { transform: scale(1.02); }
-        .pay-or {
-            text-align: center;
-            font-size: 12px;
-            opacity: 0.4;
-            margin: 6px 0;
-            letter-spacing: 4px;
-        }
-        .pay-detail {
-            font-size: 11px;
-            opacity: 0.5;
-            text-align: center;
-            margin-top: -4px;
-            margin-bottom: 12px;
-        }
-        .merchant-section {
-            padding: 25px 30px;
-            background: #f7f6f4;
-            display: none;
-        }
-        .merchant-title {
-            font-size: 14px;
-            margin-bottom: 15px;
             color: #4a5568;
+            line-height: 1.8;
         }
-        .chances {
-            font-size: 13px;
-            color: #718096;
-            margin-bottom: 12px;
+        .section-content p {
+            margin-bottom: 15px;
         }
-        .input-box {
-            width: 100%;
-            padding: 12px;
-            border: 1.5px solid #e2e0dc;
+        .section-content p:last-child {
+            margin-bottom: 0;
+        }
+        .highlight {
+            background: #fef3c7;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+        .dimensions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .dimension-card {
+            background: #f7fafc;
+            padding: 20px;
             border-radius: 8px;
-            font-size: 16px;
-            text-transform: uppercase;
-            margin-bottom: 12px;
-            background: #fff;
-        }
-        .sim-btn {
-            width: 100%;
-            padding: 12px;
-            background: #2d3748;
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            font-size: 14px;
-            cursor: pointer;
-        }
-        .sim-result {
-            margin-top: 15px;
-            padding: 18px;
-            background: #fff;
             border-left: 3px solid #6b7b8d;
-            display: none;
+        }
+        .dimension-card h4 {
+            font-size: 16px;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+        .dimension-card p {
             font-size: 14px;
+            color: #718096;
             line-height: 1.6;
         }
-        .risk-high { color: #c53030; }
-        .risk-low { color: #38a169; }
-        .risk-mid { color: #d69e2e; }
-        .teaser-section {
-            padding: 22px 24px;
-            border-top: 1px solid #f0eeeb;
+        .expert-box {
+            background: #f7fafc;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 20px;
         }
-        .teaser-label {
-            font-size: 12px;
-            color: #8fa3b8;
-            letter-spacing: 3px;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .teaser-label::before,.teaser-label::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: #e2e0dc;
-        }
-        .teaser-hook {
-            font-size: 15px;
+        .expert-box h4 {
+            font-size: 16px;
             color: #2d3748;
-            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .expert-box p {
+            font-size: 14px;
+            color: #4a5568;
             line-height: 1.7;
             margin-bottom: 10px;
         }
-        .teaser-blur {
-            position: relative;
-            font-size: 13px;
-            color: #4a5568;
-            line-height: 1.8;
-            filter: blur(5px);
-            user-select: none;
-            pointer-events: none;
+        .expert-box p:last-child {
+            margin-bottom: 0;
         }
-        .teaser-lock {
+        .cta-button {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            margin: 40px auto 0;
+            padding: 18px 40px;
+            background: #2d3748;
+            color: #fff;
             text-align: center;
-            margin-top: 8px;
-            font-size: 12px;
-            color: #8fa3b8;
-            letter-spacing: 1px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(45, 55, 72, 0.2);
         }
-        .teaser-match-tag {
-            display: inline-block;
-            font-size: 11px;
-            padding: 2px 8px;
-            border-radius: 12px;
-            letter-spacing: 1px;
-            margin-right: 6px;
+        .cta-button:hover {
+            background: #4a5568;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(45, 55, 72, 0.3);
         }
-        .teaser-match-tag.best { background: #e6f4ea; color: #38a169; }
-        .teaser-match-tag.worst { background: #fde8e8; color: #c53030; }
+        .note {
+            text-align: center;
+            font-size: 13px;
+            color: #a0aec0;
+            margin-top: 20px;
+        }
+        @media (max-width: 600px) {
+            .header { padding: 40px 25px; }
+            .header h1 { font-size: 26px; letter-spacing: 4px; }
+            .content { padding: 35px 25px; }
+            .dimensions { grid-template-columns: 1fr; gap: 15px; }
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
             <h1>HLTI</h1>
-            <p>亲密关系操作系统测试</p>
-        </div>
-        <div class="progress-bar">
-            <div class="progress-fill" id="progress"></div>
+            <div class="subtitle">亲密关系操作系统</div>
+            <div class="tagline">Healthy Love Type Indicator</div>
         </div>
 
-        <div class="question-area" id="quizArea">
-            <div class="question-num" id="qNum">01 / 24</div>
-            <div class="question-text" id="qText"></div>
-            <div class="options" id="options"></div>
-        </div>
-
-        <div class="result-area" id="resultArea">
-            <div class="result-header">
-                <p class="section-title">你的底层代码</p>
-                <div class="tag-code" id="tagCode">----</div>
-                <div class="tag-name" id="tagName"></div>
-                <div class="tag-oneliner" id="tagOneliner"></div>
-                <div class="tag-desc" id="tagDesc"></div>
-            </div>
-            <div class="teaser-section" id="teaserBlindSection">
-                <div class="teaser-label">致命盲点</div>
-                <div class="teaser-hook" id="teaserBlind"></div>
-                <div class="teaser-blur" id="blurBlind">完整分析包含你在亲密关系中最容易忽视的致命模式，以及如何避免重蹈覆辙的具体建议……</div>
-                <div class="teaser-lock" id="lockBlind">🔒 解锁完整报告查看</div>
-            </div>
-            <div class="teaser-section" id="teaserBestSection">
-                <div class="teaser-label"><span class="teaser-match-tag best">最适配组合</span></div>
-                <div class="teaser-hook" id="teaserBest"></div>
-                <div class="teaser-blur" id="blurBest">深度解析你们为什么天生互补，以及如何最大化这段关系的潜力，避免好牌打烂……</div>
-                <div class="teaser-lock" id="lockBest">🔒 解锁完整报告查看</div>
-            </div>
-            <div class="teaser-section" id="teaserWorstSection">
-                <div class="teaser-label"><span class="teaser-match-tag worst">摩擦阻力最大</span></div>
-                <div class="teaser-hook" id="teaserWorst"></div>
-                <div class="teaser-blur" id="blurWorst">详细拆解这类组合为什么摩擦力最大、长期会卡在哪里，以及如果非常喜欢该如何调整……</div>
-                <div class="teaser-lock" id="lockWorst">🔒 解锁完整报告查看</div>
-            </div>
-            <div class="pay-section" id="paySection">
-                <div class="pay-title">解锁完整关系操作系统报告</div>
-                <div class="pay-subtitle">底层代码 + 连接模式 + 冲突剧本 + 匹配推演</div>
-                <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:18px 16px;margin-bottom:14px;">
-                    <div style="font-size:14px;font-weight:600;margin-bottom:4px;">¥9.9 — 加微信领取深度报告 + 1次匹配推演</div>
-                    <div style="font-size:11px;opacity:0.5;margin-bottom:12px;">长按识别二维码，添加分析师微信，发送你的编码即可领取</div>
-                    <img src="wechat-qr.png" alt="微信二维码" style="display:block;width:160px;height:auto;max-height:220px;object-fit:contain;border-radius:8px;margin:0 auto 8px;">
-                    <div style="font-size:12px;opacity:0.6;text-align:center;">添加后发送编码「<span id="qrCode2" style="font-weight:700;letter-spacing:2px;"></span>」领取报告</div>
+        <div class="content">
+            <div class="section">
+                <h3 class="section-title">这是什么测试？</h3>
+                <div class="section-content">
+                    <p>HLTI 是一套基于<span class="highlight">全球情感心理学研究</span>的亲密关系人格测试，融合了东亚文化中对关系和谐、长期承诺的重视。</p>
+                    <p>通过 24 道精心设计的问题，我们将从 4 个核心维度解析你在亲密关系中的行为模式、沟通风格和情感需求，帮助你找到<span class="highlight">最适合的相处方式</span>。</p>
+                    <p>测试将识别出 16 种不同的亲密关系人格类型，每种类型都有独特的优势和成长空间。</p>
                 </div>
-                <div class="pay-or">— 或 —</div>
-                <button class="pay-btn premium" onclick="handlePay(19.9)">
-                    ¥19.9 — 查看完整关系报告 + 3次匹配推演
-                </button>
-                <div class="pay-detail">支付后立即查看完整深度报告</div>
             </div>
-            <div class="merchant-section" id="merchantSection">
-                <div class="merchant-title">输入对方底层代码进行推演</div>
-                <div class="chances">剩余推演次数：<span id="chanceCount">3</span></div>
-                <input type="text" class="input-box" id="partnerInput" placeholder="输入对方编码 如 RILD" maxlength="4">
-                <button class="sim-btn" onclick="runSimulation()">开始推演</button>
-                <div class="sim-result" id="simResult"></div>
+
+            <div class="section">
+                <h3 class="section-title">四大核心维度</h3>
+                <div class="dimensions">
+                    <div class="dimension-card">
+                        <h4>🔍 关注焦点</h4>
+                        <p>你更关注关系的当下感受，还是长远规划？</p>
+                    </div>
+                    <div class="dimension-card">
+                        <h4>💬 沟通方式</h4>
+                        <p>你倾向于直接表达想法，还是先观察再回应？</p>
+                    </div>
+                    <div class="dimension-card">
+                        <h4>🎯 决策风格</h4>
+                        <p>你更依赖理性分析，还是情感直觉？</p>
+                    </div>
+                    <div class="dimension-card">
+                        <h4>🌊 生活节奏</h4>
+                        <p>你喜欢有计划的稳定，还是灵活的自由？</p>
+                    </div>
+                </div>
             </div>
+
+            <div class="section">
+                <h3 class="section-title">你将获得什么？</h3>
+                <div class="section-content">
+                    <p>✨ <strong>你的专属人格类型</strong> - 深度解析你的关系模式和核心特质</p>
+                    <p>💡 <strong>优势与盲区</strong> - 了解你在关系中的闪光点和成长空间</p>
+                    <p>🤝 <strong>匹配度排行榜</strong> - 看看哪些类型和你最来电，哪些需要更多磨合</p>
+                    <p>📈 <strong>成长建议</strong> - 针对你的类型，提供实用的关系经营策略</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">关于测试设计</h3>
+                <div class="expert-box">
+                    <h4>理论基础</h4>
+                    <p>HLTI 测试整合了依恋理论、人际沟通研究、情绪调节理论等多个心理学领域的成果，并参考了 John Gottman（婚姻关系研究专家）、Sue Johnson（情绪取向疗法创始人）等学者的研究。</p>
+                    <p>我们将这些学术研究转化为易懂的语言和实用的洞察，让每个人都能更好地理解自己的关系模式。</p>
+                </div>
+            </div>
+
+            <a href="test.html" class="cta-button">开始测试</a>
+            <div class="note">约需 5-8 分钟 · 24 道题目</div>
         </div>
     </div>
-
-<script>
-const questions = [
-  {dim:"R",text:"原本谈好的婚前大额安排（比如彩礼或者嫁妆），临近落地时突然被对方家庭要求大幅加码。你的第一反应是：",a:"先评估这个突发变动背后，这段关系未来的不可控风险到底有多大",b:"先关注伴侣在这件事里的真实立场和态度，这才是最核心的信号"},
-  {dim:"R",text:"伴侣创业失败，背上了超出你们家庭承受能力的债务。你脑子里第一个跳出来的念头是：",a:"立刻算清这笔债务的总额、还款责任和对家庭的连带影响",b:"立刻想到TA现在会不会撑不住，心里有多崩溃"},
-  {dim:"R",text:"婚后发现对方有一笔你完全不知道的隐性负债。你最不能接受的是：",a:"这笔钱的数额和风险——它可能拖垮整个家庭的财务安全",b:"被隐瞒这件事本身——钱是其次，信任裂了才是大问题"},
-  {dim:"R",text:"你们的收入差距悬殊（无论你是收入更高的一方，还是更低的一方），你内心最真实的不安是：",a:"收入失衡会打破家庭财务的权责对等，最终动摇整个家庭的抗风险根基",b:"收入差距会让两个人的情感天平倾斜，最终消磨掉彼此之间平等的爱意"},
-  {dim:"R",text:"伴侣想拿出一笔原本用于买房或长期储蓄的大额家庭存款，去完成一件短期没有财务回报、但对TA人生意义很大的事。你的第一反应是：",a:"先确认这会不会削弱家庭的安全垫，不能为了体验动摇基本抗风险能力",b:"先理解这件事对TA为什么重要，人生体验本身也值得被放进家庭决策里"},
-  {dim:"R",text:"你们计划拿出一笔家庭存款做投资，你和伴侣的投资方案分歧极大，且双方都有合理依据。你的第一决策逻辑是：",a:"先测算两个方案的风险收益比、最坏回撤和家庭可承受底线，用数据定最终方案",b:"先考虑这个决策过程会不会伤害彼此的信任感，优先选双方都能接受的折中方案"},
-  {dim:"C",text:"伴侣的父母强烈提出，希望婚后和你们同住，理由是“方便互相照应”。你的真实想法核心是：",a:"同住能实现家族资源共享、互相扶持，利大于弊，愿意接受",b:"小家庭必须有独立的物理和生活空间，这是不能让步的底线，会婉拒"},
-  {dim:"C",text:"长辈对你们的重大决策（买房选址、换工作）提出强势干预。你会：",a:"认真考虑——上一代人的经验和资源网络不该被浪费",b:"礼貌拒绝——这是我们自己的事，参考可以，决定权不让"},
-  {dim:"C",text:"你发现伴侣的核心好友里，有人长期有酗酒、赌博、出轨等突破底线的行为，且经常影响伴侣的生活。你会：",a:"这已经影响到我们的小家庭生态，我会认真和伴侣讨论是否需要拉开距离",b:"我会表达担忧和底线，但不会直接管理TA的朋友圈，关键看TA自己怎么选择"},
-  {dim:"C",text:"你的父母和伴侣之间爆发了不可调和的观念冲突。作为夹在中间的人，你的底层处理逻辑是：",a:"先把双方拉回一个还能相处的秩序里，哪怕每个人都要让一步",b:"先明确小家庭边界，长辈再亲近，也不能越过你们自己的决定"},
-  {dim:"C",text:"关于婚后的个人隐私与信息共享，你认为最健康的状态是：",a:"重要行程、财务状况和关系困扰都应该主动同步，亲密关系优先透明",b:"哪怕结了婚，每个人也该有专属的私人空间和不想分享的心事，未经允许的打探就是越界"},
-  {dim:"C",text:"伴侣的原生家庭遇到重大变故，需要你们长期投入大量的时间和精力去照料、协调处理。你的本能反应是：",a:"伴侣的家人就是我的家人，这件事就是我们小家庭共同的事，应该一起承担",b:"可以给予力所能及的帮助，但不能打乱我们小家庭原本的生活节奏和规划"},
-  {dim:"L",text:"发现伴侣对你有重大隐瞒（不是出轨，比如病史或债务）。你的第一个动作是：",a:"要求TA把所有事实全盘交代——我需要完整的信息才能判断下一步",b:"先问TA为什么不敢告诉我——我想知道TA在怕什么"},
-  {dim:"L",text:"你们发生激烈争吵后，对方突然闭麦，进入了完全不回消息的情绪熔断状态。这种断联带给你的真实感受和做法是：",a:"我会先暂停沟通，让双方冷静下来，等情绪过去后再复盘问题",b:"我会主动恢复联系，对我来说保持连接比暂时讲清对错更重要"},
-  {dim:"L",text:"你们发生了严重争吵。你最吃哪种和好方式：",a:"对方把事情的来龙去脉复盘清楚，承认错在哪，给出改进方案",b:"对方什么都不解释，直接抱住你——你需要的是被接住，不是被说服"},
-  {dim:"L",text:"你在最脆弱、最需要支持的时候，伴侣对你说了一句非常伤人的话。事后你更在意的是：",a:"这句话背后，暴露了TA对这段关系、对你的真实态度是什么",b:"这句话给你带来的伤害和委屈，没有被TA看见和接住"},
-  {dim:"L",text:"伴侣下班回家，情绪低落、浑身疲惫，跟你说“我没事”，但明显藏着心事。你的本能反应是：",a:"我会让TA知道我在，但不继续追问，给TA自己消化的空间",b:"我会坐下来陪着TA，哪怕不聊具体问题，也先把情绪接住"},
-  {dim:"L",text:"你在工作或生活中遇到了巨大的压力和挫败感，整个人陷入低谷。你的本能反应是：",a:"先自己消化处理好情绪和问题，等状态平复后，再跟伴侣说这件事",b:"第一时间跟伴侣倾诉这件事，哪怕没有解决办法，被TA听见本身就是安慰"},
-  {dim:"S",text:"伴侣拿到一个异地高薪offer，意味着你们要异地至少两年。你希望：",a:"拒绝或劝TA放弃——陪伴和稳定比远方的高薪更重要",b:"支持TA去——阶层跃升的窗口转瞬即逝，短期牺牲值得"},
-  {dim:"S",text:"伴侣安于现状，拒绝任何职业上的突破和成长，但收入稳定、生活可靠，也愿意分担家庭责任。你的真实感受是：",a:"这样就很好，稳定和可靠本身就是一种难得的能力，不是所有人都要往上走",b:"心里会有不安，没有成长性的伴侣，迟早会让这段关系失去共同的节奏"},
-  {dim:"S",text:"你想辞职创业或转行，但伴侣强烈反对，认为风险太大。你会：",a:"听TA的——家庭稳定是第一位的，个人计划可以让步",b:"坚持自己的判断——不能为了关系放弃新的可能，否则迟早会后悔"},
-  {dim:"S",text:"关于孩子的教育路径，你更倾向于：",a:"走国内主流的高考体系路径，虽然竞争激烈，但路径成熟、确定性最高",b:"尝试更多元的教育路径，比如素质教育、特长赛道等，给孩子更多成长的可能性"},
-  {dim:"S",text:"在一起十年后，你发现彼此的人生目标已经完全不同了。你会：",a:"求同存异——十年的感情不该因为方向不同就放弃",b:"认真考虑分开——方向不同的两个人，硬绑在一起只会互相拖累"},
-  {dim:"S",text:"婚姻进入第三年，没有狗血矛盾，但日常完全变成了按部就班的机器运转，毫无惊喜。你的本能反应是：",a:"我会觉得安心，说明关系进入了稳定状态，没必要为了新鲜感主动折腾",b:"我会有点警惕，关系太久没有变化，可能需要新的共同目标或体验来重新激活"}
-];
-
-const personalities = {
-  RCLS:{name:"铁算盘",oneliner:"你不是在谈恋爱，你是在做尽调。",desc:"你把亲密关系理解成一套需要长期维护的风险系统。钱、责任、房产、长辈、承诺、冲突复盘，在你眼里都不是俗气的附加题，而是关系能不能撑过十年二十年的基础设施。你并非没有心动，只是心动必须经过现实校验，才会被你允许进入人生规划。你擅长把混乱理顺，把不确定变成可执行方案，也愿意为真正认定的人承担长期责任。可你的问题是，太容易把感受翻译成成本，把浪漫翻译成变量，把伴侣的临时脆弱看成系统风险。你需要的不是停止计算，而是承认爱里确实有一部分无法提前尽调。真正成熟的铁算盘，不是永远算赢，而是在知道风险存在时，仍然能给关系留一点信任和弹性。当你愿意把“不确定”从敌人改成关系的一部分，你的理性就会变成保护爱，而不是隔离爱。",blind:"你以为算清楚就不会受伤，但感情里最致命的变量恰恰是你算不到的。",best:"ECAD",worst:"EILD"},
-  RCLD:{name:"掌门人",oneliner:"你要的不是伴侣，是联合创始人。",desc:"你天生会用经营视角看关系。婚姻在你脑子里不是两个人过日子，而是一套包含资源、人脉、资产、家族、下一代和人生升级的长期项目。你很会扛事，也很会把散乱局面整合成方向；只要你认定一段关系有价值，就会主动规划路径、配置资源、推动对方成长。你的魅力在于强大的掌控力和结果意识，很多人会因为你而感觉生活终于有了主心骨。但亲密关系不是公司，伴侣也不是联合创始人或下属。你越是以“为我们好”的名义安排一切，对方越可能在你的正确里失去呼吸。你真正要练习的，是把战略地图放低一点，先听见身边这个人的真实愿望。好的掌门人不只是带队前进，也知道什么时候坐下来陪伴。当你愿意把控制感让出一点，身边的人反而更可能主动和你并肩同行。",blind:"你把所有人都变成了你的棋子，包括你最爱的人。",best:"ECAS",worst:"EIAS"},
-  RCAS:{name:"定海神针",oneliner:"所有人都说你适合结婚，但没人问你累不累。",desc:"你是关系里的稳定器，也是很多人心里最适合长期生活的那类人。你重视现实安全、家庭秩序和情感连接，愿意为重要的人长期投入，不轻易放弃，也不习惯把自己的辛苦拿出来邀功。你常常能在局面混乱时让大家安定下来：长辈需要协调，你去协调；伴侣情绪低落，你去照顾；生活出现风险，你默默补位。你的爱很厚，像地基一样不声张，却托住很多东西。但也正因为如此，你容易把“我被需要”误认为“我被爱”。当你总是懂事、能扛、好说话，别人会逐渐忘记你也会累、会委屈、会希望被坚定选择。你要学会把责任分出去，把需求说出来。真正适合你的人，不只在出事时依赖你，也会在平常日子里主动照顾你。你不是只能做支柱，也可以做那个被拥抱、被偏爱、被认真询问的人。",blind:"你把'被需要'当成了'被爱'，直到有一天你发现自己已经空了。",best:"EIAD",worst:"RILD"},
-  RCAD:{name:"幕后推手",oneliner:"你永远在为别人搭舞台，却忘了自己也想上台。",desc:"你是那种既看得懂局势，也看得懂人心的人。你有现实判断力，知道关系需要资源、节奏和长期规划；同时你又很在意情绪温度，舍不得让重要的人孤立无援。很多时候，你会自动站到幕后：帮对方铺路、递资源、稳情绪、想方案，让关系和身边的人一起往前走。你的付出不是盲目的，你其实很有格局，也很会判断什么值得投入。只是你太擅长成全别人，久了会把“对方变好了”误当成“我被满足了”。你给出的支持越多，越希望有人看见你不是工具人，而是也有野心、委屈和渴望的人。你的成长课题不是少付出，而是在付出之前问清楚：这是我真的愿意，还是我害怕自己不被需要。你也值得站到舞台中央，被认真托举一次。当你敢把自己的位置说出来，关系才会从单向成全变成真正互相成就。",blind:"你太习惯成全别人，以至于忘了问自己到底想要什么。",best:"EIAS",worst:"RILS"},
-  RILS:{name:"孤岛堡垒",oneliner:"你的安全感不来自任何人，这既是铠甲也是牢笼。",desc:"你把安全感牢牢握在自己手里。经济独立、情绪自持、生活边界、风险控制，都是你为自己修出来的城墙。你不是不需要亲密，而是不喜欢任何人拥有随时打乱你系统的权限。你通常很清醒，不轻易承诺，也不轻易依赖；一旦关系里出现混乱、索取或不确定，你会本能地退回自己的空间，先把事实和风险理顺。你的优势是稳定、可靠、不恋爱脑，能在关键时刻保护自己和基本盘。但你的盲点也在这里：你越把独立当成唯一安全来源，越容易让伴侣觉得自己始终站在门外。很多人不是不想靠近你，而是不知道你的门到底有没有开。你需要练习小剂量地表达需要。真正的边界不是拒绝所有靠近，而是让对的人知道，怎样靠近才不会让你害怕。当你能主动开一点门，独立就不再是孤立，而会成为亲密里的底气。",blind:"你以为不依赖就不会受伤，但孤独本身就是一种慢性伤害。",best:"ECAD",worst:"RCAD"},
-  RILD:{name:"顶级玩家",oneliner:"你眼里没有感情，只有筹码和赔率。",desc:"你是婚恋市场里少见的高冷静、高判断、高行动类型。你看人快，识别风险快，做取舍也快；一段关系有没有价值、对方有没有潜力、投入是否值得，你往往比别人更早得出结论。你不愿意被低质量关系拖住，也不相信仅凭感动就能走到最后，所以你会保留主权、观察筹码、随时准备调整策略。你的强大在于不轻易沉没，能把自己从多数糟糕关系里救出来。可当一切都被你放进博弈框架，真诚靠近也会被你先审讯动机。你可能赢下很多局，却让真正想留下的人觉得自己一直在考试。你要学习的不是变天真，而是在确认对方值得后，敢于放下一点赢家姿态。亲密关系里最稀缺的不是掌控全局，而是有一个人能让你安心地不用算计。当你敢把脆弱交给值得的人，你会发现不赢一次，反而可能得到更多。",blind:"你赢了所有的局，却输了唯一想留住的人。",best:"ECAS",worst:"RCAS"},
-  RIAS:{name:"守夜人",oneliner:"嘴上说不需要任何人，转头默默守了一整夜。",desc:"你表面独立，内心却有很深的守护欲。你不喜欢把爱说得太满，也不愿意显得自己离不开谁，可一旦认定某个人重要，你会在行动里默默站很久。你会记得对方的难处，替对方兜住现实风险，也在冲突后努力维持关系的温度，只是你的表达常常很克制。你害怕过度依赖，所以宁愿用冷静、沉默和距离保护自己；可你又真的在意连接，不能完全做到抽离。于是你容易变成那个嘴上说没关系、背后守到最后的人。你的盲点是，以为行动足够明显，对方自然会懂。但亲密关系不能全靠猜，克制太久会被误读成冷漠，深情太隐蔽也会变成单向消耗。你要练习把“我在”说出口，把照顾配上说明，让值得的人真正知道自己被你选择了。当你把沉默里的爱翻译出来，关系才不会把你的守护误会成退场。",blind:"你的克制被误读为冷漠，你守护的人可能永远不知道你有多在乎。",best:"ECLD",worst:"EILD"},
-  RIAD:{name:"止损师",oneliner:"你的温柔自带有效期，过期自动清仓。",desc:"你是热度和刀锋并存的人。你可以很深情，也可以很果断；可以在认定一个人时投入大量耐心、照顾和情绪，也可以在确认不值得后迅速抽身。你不怕爱，但你害怕把生命浪费在错误的人身上，所以你会给关系设置观察期、底线和止损点。你的清醒让你少受很多无谓的伤，也让你在混乱关系里保有体面离开的能力。问题是，你的止损线常常只写在自己心里。对方可能还以为只是低谷，你已经在评估清仓；对方还想修复，你已经把关系判成负收益。你需要区分“这段关系真的不值得”和“这段关系只是进入了难熬阶段”。成熟的止损不是突然消失，而是提前表达什么会伤害你、什么需要一起调整。值得的人，应该有机会和你共同修复，而不是只收到最终判决。愿意修复不是软弱，而是给真心一次被验证的机会。",blind:"你以为及时止损是理性，但有些感情的价值不在报表上。",best:"ECLS",worst:"EIAS"},
-  ECLS:{name:"体面人",oneliner:"你活在所有人的期待里，活得很好，但不是你。",desc:"你很懂“应该怎样”。你知道什么是体面、稳定、合适，知道怎样照顾家庭秩序、回应长辈期待，也知道在关系里保持分寸和责任感。很多人会觉得你可靠、懂事、适合结婚，因为你很少让局面难看，也不轻易把个人情绪放到公共桌面上。你的爱常常表现为配合、承担、维护关系体面，而不是夸张表达。可你真正的风险，是把“被认可的人生”过成了唯一答案。你可能太习惯先问别人怎么看、关系该怎么稳、选择是否合规，却很少认真问自己到底想不想。委屈被你包装成成熟，失望被你包装成没事，欲望被你包装成不重要。你需要允许自己偶尔不那么正确。真正好的关系，不会只爱你的得体，也会接住你那些不体面但真实的部分。当你开始为自己发声，你的稳定才会从表演变成真正的选择。",blind:"你活成了所有人期待的样子，唯独不是你自己。",best:"RIAD",worst:"EILD"},
-  ECLD:{name:"野心家",oneliner:"你什么都想要，偏偏运气还不错。",desc:"你是高目标、高能量、高期待的人。你渴望好的生活版本，也希望伴侣和关系能跟上你的上升速度。对你来说，爱不是躺在稳定里慢慢消耗，而是一起看更大的世界、拿更好的结果、进入更有可能性的阶段。你有感染力，擅长把关系从日常惯性里拉出来，也能给伴侣带来野心和方向感。很多人会被你的生命力吸引，因为你像一个不断更新的未来。可你的盲点是，很容易把“平稳”看成“停滞”，把伴侣的慢节奏看成不够上进。你越想把关系推向更高版本，对方越可能感觉自己像一个被优化的项目。你需要学会分辨共同成长和单方面改造。好的野心不是永远向前冲，而是两个人都知道为什么出发，也允许彼此在某些阶段停下来喘口气。当你愿意放慢一点，关系里的热望才不会变成对彼此的追赶。",blind:"你把'更好'当成了目的地，但它其实是一条没有终点的路。",best:"RIAS",worst:"RILS"},
-  ECAS:{name:"纯爱战士",oneliner:"你的爱没有条件，但你的命有。",desc:"你是很纯粹的爱人，真心、投入、愿意陪伴，也愿意为了关系调整自己。你相信爱本身有意义，相信人会被真诚打动，相信只要彼此还在乎，就应该再努力一次。你擅长修复连接，吵架后会先想怎样让关系别冷掉；你也很会照顾共同体，愿意把伴侣和家人纳入自己的责任范围。你的温度很珍贵，能让很多防备很重的人在你身边卸下盔甲。可你最危险的地方，是太容易把无条件的爱变成无底线的消耗。你会替对方解释、替对方等待、替对方找苦衷，最后反而怀疑是不是自己不够好。你要记住，爱不是无限续费的赦免书。真正值得的人，会因为你的真心而更珍惜你，而不是把你的包容当成低成本资源。你的命也很重要，别只顾着救关系。当你把边界也放进爱里，你的温柔才会更长久，也更被尊重。",blind:"你的无条件付出正在被有条件的人消耗，而你还觉得是自己不够好。",best:"RILD",worst:"RILD"},
-  ECAD:{name:"造梦师",oneliner:"你相信爱情能改变一切，一切觉得你天真。",desc:"你相信爱有创造力，也相信两个人可以一起把现实改写。你不是完全不懂风险，只是更愿意先看见关系里的希望、潜力和共同成长的可能。你会被真诚、梦想、生命力打动，也愿意为了认定的人跨越一些现实差距。你的存在常常能让关系变得有光：你会鼓励、想象、陪对方熬过低谷，也能在别人只看见困难时提出另一种可能。可是，理想主义最怕把“我相信”误当成“已经发生”。你容易把承诺当行动，把潜力当现状，把一时感动当长期答案。你要学会给梦想加地基：时间表、责任分工、财务边界、实际行动，都不是浪漫的敌人，而是浪漫能活下去的条件。真正适合你的人，不只会陪你说梦，也会一起把梦落到每天的生活里。当你同时相信感觉和行动，理想就不会只是光，而会变成路。",blind:"你把'相信'当成了'事实'，但现实不会因为你的信仰而改变。",best:"RILS",worst:"RILD"},
-  EILS:{name:"人间清醒",oneliner:"你什么都看透了，就是不愿意看透自己。",desc:"你很清醒，也很敏感。你看得见人性里的动机、漏洞和风险，能在情绪被点燃之前先退一步观察。你不轻易上头，不喜欢被关系吞没，也习惯用理性和边界保护自己。你的优势是判断力强、分寸感好，不会轻易把自己交给不可靠的人；你也能在复杂关系里保持体面，不被短暂激情牵着走。但你的清醒有时也是防御。你可能把分析当成感受，把拆解别人当成保护自己，把“我早就看透了”当成不必承认渴望的理由。其实你不是不想被爱，只是太怕自己明明看见风险还心软。你需要允许自己有一点不那么完美的动心。清醒不是把心关掉，而是知道自己为什么靠近、靠近到哪里、什么时候该停。别把心软当失败，它有时只是你仍然真实地活着。当你承认自己也会想靠近，清醒就不再只是防御，而会成为选择爱的能力。",blind:"你看透了所有人，却看不透自己为什么还是会心软。",best:"RCLD",worst:"ECAD"},
-  EILD:{name:"旷野",oneliner:"你不属于任何人，包括你自己。",desc:"你最怕被定义，也最讨厌关系变成一套固定角色。你重视体验、空间、自由和自我主权，喜欢保留随时转身的能力。你可以心动，可以靠近，可以在某些瞬间非常真诚，但一旦对方开始要求你稳定交代、进入模板、扮演合格伴侣，你的逃离系统就会立刻启动。你的魅力在于流动、鲜活、不被驯化，很多人会因为你看见另一种人生可能。可你的盲点是，把所有牵挂都误读成束缚，把所有期待都误读成控制。你以为自由就是不被任何人影响，但如果你永远只会离开，其实也是被逃离模式支配。你不需要变成传统意义上的安稳伴侣，但需要学会把边界说清楚，而不是用消失解决压力。真正的自由，是你知道自己可以走，却仍能选择留下。当你愿意说明自己的去留，别人才能靠近你，而不是只能追逐你。",blind:"你以为自由是不被束缚，但真正的自由是有能力选择留下。",best:"RCAS",worst:"ECLS"},
-  EIAS:{name:"摆渡人",oneliner:"你渡了所有人，却没人来渡你。",desc:"你有很强的共情力，也很擅长在别人最难的时候出现。你能感觉到对方没有说出口的疲惫、委屈和孤独，于是会主动靠近、安慰、解释、修复，让关系重新有温度。你不是没有边界，只是当别人需要你时，你常常会把自己的需求往后放。你的爱像摆渡：把别人从情绪河里接出来，却很少问自己还剩多少力气。很多人会依赖你的温柔，因为你让他们觉得被理解、被接住、被原谅。可你的危险也在这里，你太容易把照顾别人当成确认自身价值的方式。你越能理解对方，越可能替对方合理化伤害；越不愿开口求助，越没人知道你其实也在水里。你要练习把“我没事”换成真实表达。真正爱你的人，不该只等你来渡，也应该主动向你伸手。当你允许自己被照顾，温柔才不会只流向别人，也会回到你身上。",blind:"你一直在渡别人，却忘了自己也在河里。",best:"RCAD",worst:"RIAD"},
-  EIAD:{name:"追光者",oneliner:"你追的不是人，是一种感觉。",desc:"你追逐的不是普通稳定，而是让你感觉自己活着的连接。心动、灵魂共振、强烈回应、新鲜体验和共同成长，对你来说都很重要。你可以很投入，也可以很敏感；当一个人点亮你，你会迅速被吸引，愿意为这份感觉冒险、靠近、改变路线。你的生命力很强，能把关系从麻木里唤醒，也能让伴侣重新看见生活的热度。可你最大的盲点，是容易把强烈感受当成长期答案。让你上瘾的人，不一定能和你建设生活；让你心跳加速的光，也可能只是远处的幻象。你需要区分“我被看见了”和“我被刺激了”，区分“这段关系让我成长”和“这段关系让我反复失控”。真正适合你的爱，不只让你燃起来，也会在热度之后陪你一起落地，建设明天。当你能在光亮之外看见日常，心动才有机会长成真正的关系。",blind:"你追的光可能只是海市蜃楼，而你身后那个举着灯的人，你从没回头看过。",best:"RCAS",worst:"RCLS"}
-};
-
-function track(name,data){
-  if(typeof umami!=="undefined") umami.track(name,data);
-}
-
-const opposite = {R:"E",E:"R",C:"I",I:"C",L:"A",A:"L",S:"D",D:"S"};
-let scores = {R:0,E:0,C:0,I:0,L:0,A:0,S:0,D:0};
-let current = 0;
-let chances = 0;
-
-function shuffle(arr){
-  for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
-  return arr;
-}
-shuffle(questions);
-
-function renderQuestion(){
-  const q = questions[current];
-  document.getElementById("qNum")
-    .textContent = String(current+1).padStart(2,"0")+" / "+questions.length;
-  document.getElementById("qText").textContent = q.text;
-  document.getElementById("progress").style.width = (current/questions.length*100)+"%";
-  const opts = document.getElementById("options");
-  opts.innerHTML = "";
-  ["a","b"].forEach(k=>{
-    const btn = document.createElement("button");
-    btn.className = "option-btn";
-    btn.textContent = q[k];
-    btn.onclick = ()=> selectOption(k);
-    opts.appendChild(btn);
-  });
-}
-
-function selectOption(choice){
-  const q = questions[current];
-  if(choice==="a") scores[q.dim]++;
-  else scores[opposite[q.dim]]++;
-  if(current===0) track("quiz_start");
-  if(current===11) track("quiz_halfway");
-  current++;
-  if(current < questions.length) renderQuestion();
-  else showResult();
-}
-
-function getCode(){
-  let code = "";
-  code += scores.R >= scores.E ? "R" : "E";
-  code += scores.C >= scores.I ? "C" : "I";
-  code += scores.L >= scores.A ? "L" : "A";
-  code += scores.S >= scores.D ? "S" : "D";
-  return code;
-}
-
-function showResult(){
-  document.getElementById("quizArea").style.display = "none";
-  document.querySelector(".progress-bar").style.display = "none";
-  const area = document.getElementById("resultArea");
-  area.style.display = "block";
-  const code = getCode();
-  const p = personalities[code];
-  document.getElementById("tagCode").textContent = code;
-  track("quiz_complete",{code:code,name:p.name});
-  document.getElementById("tagName").textContent = p.name;
-  document.getElementById("tagOneliner").textContent = p.oneliner;
-  document.getElementById("tagDesc").textContent = p.desc;
-
-  document.getElementById("teaserBlind").textContent = p.blind;
-  const bestP = personalities[p.best];
-  const worstP = personalities[p.worst];
-  const deep = getDeepReport(code);
-  document.getElementById("teaserBest").textContent = bestP.name + "（" + p.best + "）—— " + deep.bestPreview;
-  document.getElementById("teaserWorst").textContent = worstP.name + "（" + p.worst + "）—— " + deep.worstPreview;
-  document.getElementById("qrCode2").textContent = code;
-}
-
-renderQuestion();
-
-function handlePay(price){
-  track("pay_click",{price:price});
-  chances = 3;
-  alert("模拟支付 ¥"+price+" 成功（测试环境）");
-  openFullReport();
-}
-
-function getDeepReport(code){
-  const dimMap = {
-    R:"你的关系安全感主要来自“可控的现实条件”。从共同应对压力的视角看，钱、责任、风险和家庭资源不是单人事件，而是会进入伴侣系统的共同压力源。",
-    E:"你的关系安全感主要来自“被理解的情感意义”。感知伴侣回应强调，关系满意度很大程度来自你是否感到被理解、被确认、被关心。",
-    C:"你天然把伴侣、家庭、资源和关系网络看成一个共同生态。你的优势是能整合系统，风险是把太多人的期待都纳入自己的责任范围。",
-    I:"你天然重视小家庭和个人边界。你需要亲密，但不喜欢亲密变成互相吞没；边界清楚时，你反而更容易稳定靠近。",
-    L:"关系出现裂缝时，你会先寻找事实、原因和解决方案。借用 EFT 的语言，你不是不在乎连接，而是需要事实修复后，情绪才有落点。",
-    A:"关系出现裂缝时，你会先修复连接感。借用 Gottman 的说法，你会更敏感地捕捉伴侣是否回应了你的连接邀请。",
-    S:"你对长期关系的理解偏向稳定、守成和持续投入。稳定不是停滞，而是让两个人拥有可以恢复、可以依赖的安全基地。",
-    D:"你对长期关系的理解偏向成长、变化和共同升级。自我扩张视角下，你需要关系持续带来新经验、新身份和新的生命可能。"
-  };
-  const conflictMap = {
-    LI:"你的典型冲突模式是“退回理性堡垒”：越受伤越想冷静，越混乱越需要空间。优势是很少失控，风险是伴侣可能感到被晾在门外。",
-    LC:"你的典型冲突模式是“接管局面”：你会试图把人、事、责任重新排好。优势是能稳住系统，风险是别人会觉得你在管理他们。",
-    AI:"你的典型冲突模式是“想靠近但怕被吞没”：你很在意连接感，也很怕边界被侵犯。优势是敏感真诚，风险是忽冷忽热。",
-    AC:"你的典型冲突模式是“追问连接”：你会主动靠近、解释、修复、照顾关系氛围。优势是关系不容易冷掉，风险是把自己耗进过度付出。"
-  };
-  const growthMap = {
-    RS:"你的修复关键词是“边界内的温度”：先定清现实底线，再给情绪留位置。你需要练习的不是少算一点，而是算完以后还能柔软一点。",
-    RD:"你的修复关键词是“风险内的升级”：你能推动关系往前走，但要避免把亲密关系做成连续创业。真正可持续的成长，需要有停靠点。",
-    ES:"你的修复关键词是“稳定里的回应”：你很珍惜关系的温度，也需要确认稳定不是自我牺牲。别只问感情能不能扛，也要问自己累不累。",
-    ED:"你的修复关键词是“心动后的落地”：你能给关系带来生命力，但要警惕把强烈感受误认为长期答案。真正的爱不只让人燃烧，也让人建设。"
-  };
-  const conflictKey = code[2] + code[1];
-  const growthKey = code[0] + code[3];
-  return {
-    blind:`<p>${dimMap[code[0]]}</p><p>${dimMap[code[1]]}</p><p>${dimMap[code[2]]}</p><p>${dimMap[code[3]]}</p><p><strong>深层盲点展开：</strong>真正需要警惕的不是某一个选择，而是这四套偏好在压力下会互相放大：你越想用熟悉的方式保住安全，越可能忽略关系里另一种同样重要的需求。</p>`,
-    bestPreview:"你们的差异不是简单互补，而是会激活彼此缺失的关系能力。",
-    bestWhy:`<p><strong>你们的差异不是简单互补，而是会激活彼此缺失的关系能力。</strong>TA能补上你不擅长启动的那部分系统，但前提是你不要把差异误读成威胁。适配不是相同，而是双方能持续感到被理解、被确认、被关心。</p>`,
-    bestKey:`<p><strong>相处关键：</strong>把“我希望你变成我”改成“我需要理解你为什么这样运转”。这类组合最怕互相改造，最适合互相翻译。</p>`,
-    worstPreview:(conflictMap[conflictKey] || "你们的冲突通常不是某一件事本身，而是两套关系操作系统同时启动。").replace(/^你的典型冲突模式是“([^”]+)”：/, "TA容易触发你的“$1”："),
-    worstDanger:`<p><strong>危险性在哪里：</strong>${conflictMap[conflictKey] || "你们的冲突通常不是某一件事本身，而是两套关系操作系统同时启动：一个想要控制风险，一个想要保住感受；一个想要靠近，一个想要空间。"}</p>`,
-    worstRepair:`<p><strong>修复建议：</strong>${growthMap[growthKey] || "先分清这是现实分歧、边界分歧、连接分歧，还是成长节奏分歧。不要用一个维度的答案去解决另一个维度的问题。"}</p>`
-  };
-}
-
-function buildReportUrl(code){
-  const params = new URLSearchParams();
-  ["R","E","C","I","L","A","S","D"].forEach(k=>params.set(k, scores[k]));
-  return `reports/report-${code}.html?${params.toString()}`;
-}
-
-function openFullReport(){
-  const code = getCode();
-  window.location.href = buildReportUrl(code);
-}
-
-function backFromWechat(){
-  document.getElementById("wechatQrSection").style.display = "none";
-  document.getElementById("paySection").style.display = "block";
-}
-
-function runSimulation(){
-  if(chances <= 0){alert("推演次数已用完");return;}
-  const input = document.getElementById("partnerInput").value.toUpperCase().trim();
-  if(input.length !== 4 || !personalities[input]){
-    alert("请输入有效的4位编码（如 RILD）");return;
-  }
-  chances--;
-  document.getElementById("chanceCount").textContent = chances;
-  const myCode = getCode();
-  const me = personalities[myCode];
-  const them = personalities[input];
-  let match = 0;
-  for(let i=0;i<4;i++) if(myCode[i]===input[i]) match++;
-  const pct = Math.round(match/4*100);
-  let risk, cls;
-  if(pct >= 75){risk="低风险";cls="risk-low";}
-  else if(pct >= 50){risk="中风险";cls="risk-mid";}
-  else{risk="高风险";cls="risk-high";}
-
-  const conflicts = [];
-  const dimNames = {R:"资产观",E:"资产观",C:"边界观",I:"边界观",L:"危机处理",A:"危机处理",S:"演化观",D:"演化观"};
-  for(let i=0;i<4;i++){
-    if(myCode[i]!==input[i]) conflicts.push(dimNames[myCode[i]]);
-  }
-
-  const res = document.getElementById("simResult");
-  res.style.display = "block";
-  res.innerHTML = `<strong>你（${myCode} ${me.name}）× 对方（${input} ${them.name}）</strong><br><br>
-    维度契合度：<span class="${cls}">${pct}%（${risk}）</span><br><br>
-    ${conflicts.length ? "冲突维度："+conflicts.join("、")+"<br><br>" : ""}
-    <strong>你的致命盲点：</strong>${me.blind}<br>
-    <strong>对方的致命盲点：</strong>${them.blind}`;
-}
-</script>
 </body>
 </html>
