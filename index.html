@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HLTI 婚恋底层逻辑精算</title>
+    <title>HLTI 亲密关系操作系统</title>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="b521c2a2-b5be-41fa-a23f-d07b77f45073"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -263,7 +263,7 @@
     <div class="container">
         <div class="header">
             <h1>HLTI</h1>
-            <p>婚恋底层逻辑精算系统</p>
+            <p>亲密关系操作系统测试</p>
         </div>
         <div class="progress-bar">
             <div class="progress-fill" id="progress"></div>
@@ -290,20 +290,20 @@
                 <div class="teaser-lock" id="lockBlind">🔒 解锁完整报告查看</div>
             </div>
             <div class="teaser-section" id="teaserBestSection">
-                <div class="teaser-label"><span class="teaser-match-tag best">天选之人</span></div>
+                <div class="teaser-label"><span class="teaser-match-tag best">最适配组合</span></div>
                 <div class="teaser-hook" id="teaserBest"></div>
                 <div class="teaser-blur" id="blurBest">深度解析你们为什么天生互补，以及如何最大化这段关系的潜力，避免好牌打烂……</div>
                 <div class="teaser-lock" id="lockBest">🔒 解锁完整报告查看</div>
             </div>
             <div class="teaser-section" id="teaserWorstSection">
-                <div class="teaser-label"><span class="teaser-match-tag worst">高危人格</span></div>
+                <div class="teaser-label"><span class="teaser-match-tag worst">摩擦阻力最大</span></div>
                 <div class="teaser-hook" id="teaserWorst"></div>
-                <div class="teaser-blur" id="blurWorst">详细拆解这类人格为什么会成为你的情感黑洞，以及识别和远离的关键信号……</div>
+                <div class="teaser-blur" id="blurWorst">详细拆解这类组合为什么摩擦力最大、长期会卡在哪里，以及如果非常喜欢该如何调整……</div>
                 <div class="teaser-lock" id="lockWorst">🔒 解锁完整报告查看</div>
             </div>
             <div class="pay-section" id="paySection">
-                <div class="pay-title">解锁完整精算报告</div>
-                <div class="pay-subtitle">致命盲点 + 天选之人 + 高危避雷 + 匹配推演</div>
+                <div class="pay-title">解锁完整关系操作系统报告</div>
+                <div class="pay-subtitle">底层代码 + 连接模式 + 冲突剧本 + 匹配推演</div>
                 <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:18px 16px;margin-bottom:14px;">
                     <div style="font-size:14px;font-weight:600;margin-bottom:4px;">¥9.9 — 加微信领取深度报告 + 1次匹配推演</div>
                     <div style="font-size:11px;opacity:0.5;margin-bottom:12px;">长按识别二维码，添加分析师微信，发送你的编码即可领取</div>
@@ -312,9 +312,9 @@
                 </div>
                 <div class="pay-or">— 或 —</div>
                 <button class="pay-btn premium" onclick="handlePay(19.9)">
-                    ¥19.9 — 查看完整报告 + 3次匹配推演
+                    ¥19.9 — 查看完整关系报告 + 3次匹配推演
                 </button>
-                <div class="pay-detail">支付后立即查看完整报告</div>
+                <div class="pay-detail">支付后立即查看完整深度报告</div>
             </div>
             <div class="merchant-section" id="merchantSection">
                 <div class="merchant-title">输入对方底层代码进行推演</div>
@@ -328,7 +328,7 @@
 
 <script>
 const questions = [
-  {dim:"R",text:"婚礼前一个月，对方家庭突然提出将彩礼要求翻倍。你的第一反应是：",a:"先评估这个突发变动背后，这段婚姻未来的不可控风险到底有多大",b:"先关注伴侣在这件事里的真实立场和态度，这才是最核心的信号"},
+  {dim:"R",text:"一项原本谈好的婚前大额安排，临近落地时突然被对方家庭要求大幅加码。你的第一反应是：",a:"先评估这个突发变动背后，这段关系未来的不可控风险到底有多大",b:"先关注伴侣在这件事里的真实立场和态度，这才是最核心的信号"},
   {dim:"R",text:"伴侣创业失败，背上了超出你们家庭承受能力的债务。你脑子里第一个跳出来的念头是：",a:"立刻算清这笔债务的总额、还款责任和对家庭的连带影响",b:"立刻想到TA现在会不会撑不住，心里有多崩溃"},
   {dim:"R",text:"婚后发现对方有一笔你完全不知道的隐性负债。你最不能接受的是：",a:"这笔钱的数额和风险——它可能拖垮整个家庭的财务安全",b:"被隐瞒这件事本身——钱是其次，信任裂了才是大问题"},
   {dim:"R",text:"你们的收入差距悬殊（无论你是收入更高的一方，还是更低的一方），你内心最真实的不安是：",a:"收入失衡会打破家庭财务的权责对等，最终动摇整个家庭的抗风险根基",b:"收入差距会让两个人的情感天平倾斜，最终消磨掉彼此之间平等的爱意"},
@@ -347,7 +347,7 @@ const questions = [
   {dim:"L",text:"伴侣下班回家，情绪低落、浑身疲惫，跟你说“我没事”，但明显藏着心事。你的本能反应是：",a:"我会让TA知道我在，但不继续追问，给TA自己消化的空间",b:"我会坐下来陪着TA，哪怕不聊具体问题，也先把情绪接住"},
   {dim:"L",text:"你在工作或生活中遇到了巨大的压力和挫败感，整个人陷入低谷。你的本能反应是：",a:"先自己消化处理好情绪和问题，等状态平复后，再跟伴侣说这件事",b:"第一时间跟伴侣倾诉这件事，哪怕没有解决办法，被TA听见本身就是安慰"},
   {dim:"S",text:"伴侣拿到一个异地高薪offer，意味着你们要异地至少两年。你希望：",a:"拒绝或劝TA放弃——陪伴和稳定比远方的高薪更重要",b:"支持TA去——阶层跃升的窗口转瞬即逝，短期牺牲值得"},
-  {dim:"S",text:"伴侣安于现状，拒绝任何职业上的突破和成长，但会按时交工资、顾家、不惹事。你的真实感受是：",a:"这样就很好，稳定本身就是一种难得的能力，不是所有人都要往上走",b:"心里会有不安，没有成长性的伴侣，迟早会让这段关系失去共同的节奏"},
+  {dim:"S",text:"伴侣安于现状，拒绝任何职业上的突破和成长，但收入稳定、生活可靠，也愿意分担家庭责任。你的真实感受是：",a:"这样就很好，稳定和可靠本身就是一种难得的能力，不是所有人都要往上走",b:"心里会有不安，没有成长性的伴侣，迟早会让这段关系失去共同的节奏"},
   {dim:"S",text:"你想辞职创业或转行，但伴侣强烈反对，认为风险太大。你会：",a:"听TA的——家庭稳定是第一位的，个人计划可以让步",b:"坚持自己的判断——不能为了关系放弃新的可能，否则迟早会后悔"},
   {dim:"S",text:"关于孩子的教育路径，你更倾向于：",a:"走国内主流的高考体系路径，虽然竞争激烈，但路径成熟、确定性最高",b:"尝试更多元的教育路径，比如素质教育、特长赛道等，给孩子更多成长的可能性"},
   {dim:"S",text:"在一起十年后，你发现彼此的人生目标已经完全不同了。你会：",a:"求同存异——十年的感情不该因为方向不同就放弃",b:"认真考虑分开——方向不同的两个人，硬绑在一起只会互相拖累"},
@@ -458,14 +458,14 @@ function handlePay(price){
 
 function getDeepReport(code){
   const dimMap = {
-    R:"你的关系安全感主要来自“可控的现实条件”。钱、责任、风险、家庭资源这些东西，在你这里不是俗气，而是亲密关系能不能长期运行的底层地基。",
-    E:"你的关系安全感主要来自“被理解的情感意义”。你不是不看现实，而是会先问：这件事里，对方有没有站在关系这边，有没有看见人的感受。",
-    C:"你天然把伴侣、家庭、资源和关系网络看成一个共同生态。你擅长经营整体，但也容易把别人的期待纳入自己的责任范围。",
-    I:"你天然重视小家庭和个人边界。你需要亲密，但不喜欢亲密变成互相吞没；关系越重要，你越需要保留清醒的主权感。",
-    L:"关系出现裂缝时，你会先寻找事实、原因和解决方案。你相信问题被说清楚，情绪才有落点。",
-    A:"关系出现裂缝时，你会先修复连接感。你相信人先被接住，问题才有机会真正被解决。",
-    S:"你对长期关系的理解偏向稳定、守成和持续投入。你看重能一起扛日子的确定性，不轻易为了新鲜感动摇基本盘。",
-    D:"你对长期关系的理解偏向成长、变化和共同升级。你害怕关系只剩惯性，需要不断出现新的目标和生命力。"
+    R:"你的关系安全感主要来自“可控的现实条件”。从共同应对压力的视角看，钱、责任、风险和家庭资源不是单人事件，而是会进入伴侣系统的共同压力源。",
+    E:"你的关系安全感主要来自“被理解的情感意义”。感知伴侣回应强调，关系满意度很大程度来自你是否感到被理解、被确认、被关心。",
+    C:"你天然把伴侣、家庭、资源和关系网络看成一个共同生态。你的优势是能整合系统，风险是把太多人的期待都纳入自己的责任范围。",
+    I:"你天然重视小家庭和个人边界。你需要亲密，但不喜欢亲密变成互相吞没；边界清楚时，你反而更容易稳定靠近。",
+    L:"关系出现裂缝时，你会先寻找事实、原因和解决方案。借用 EFT 的语言，你不是不在乎连接，而是需要事实修复后，情绪才有落点。",
+    A:"关系出现裂缝时，你会先修复连接感。借用 Gottman 的说法，你会更敏感地捕捉伴侣是否回应了你的连接邀请。",
+    S:"你对长期关系的理解偏向稳定、守成和持续投入。稳定不是停滞，而是让两个人拥有可以恢复、可以依赖的安全基地。",
+    D:"你对长期关系的理解偏向成长、变化和共同升级。自我扩张视角下，你需要关系持续带来新经验、新身份和新的生命可能。"
   };
   const conflictMap = {
     LI:"你的典型冲突模式是“退回理性堡垒”：越受伤越想冷静，越混乱越需要空间。优势是很少失控，风险是伴侣可能感到被晾在门外。",
@@ -484,7 +484,7 @@ function getDeepReport(code){
   return {
     blind:`<p>${dimMap[code[0]]}</p><p>${dimMap[code[1]]}</p><p>${dimMap[code[2]]}</p><p>${dimMap[code[3]]}</p><p><strong>深层盲点展开：</strong>真正需要警惕的不是某一个选择，而是这四套偏好在压力下会互相放大：你越想用熟悉的方式保住安全，越可能忽略关系里另一种同样重要的需求。</p>`,
     bestPreview:"你们的差异不是简单互补，而是会激活彼此缺失的关系能力。",
-    bestWhy:`<p><strong>你们的差异不是简单互补，而是会激活彼此缺失的关系能力。</strong>TA能补上你不擅长启动的那部分系统，但前提是你不要把差异误读成威胁。</p>`,
+    bestWhy:`<p><strong>你们的差异不是简单互补，而是会激活彼此缺失的关系能力。</strong>TA能补上你不擅长启动的那部分系统，但前提是你不要把差异误读成威胁。适配不是相同，而是双方能持续感到被理解、被确认、被关心。</p>`,
     bestKey:`<p><strong>相处关键：</strong>把“我希望你变成我”改成“我需要理解你为什么这样运转”。这类组合最怕互相改造，最适合互相翻译。</p>`,
     worstPreview:(conflictMap[conflictKey] || "你们的冲突通常不是某一件事本身，而是两套关系操作系统同时启动。").replace(/^你的典型冲突模式是“([^”]+)”：/, "TA容易触发你的“$1”："),
     worstDanger:`<p><strong>危险性在哪里：</strong>${conflictMap[conflictKey] || "你们的冲突通常不是某一件事本身，而是两套关系操作系统同时启动：一个想要控制风险，一个想要保住感受；一个想要靠近，一个想要空间。"}</p>`,

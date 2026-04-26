@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HLTI 精算报告 — 守夜人</title>
+<title>HLTI 亲密关系操作系统报告 — 守夜人</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#edeae6;color:#2d3748;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
@@ -26,6 +26,7 @@ body{margin:0;background:#edeae6;color:#2d3748;font-family:-apple-system,BlinkMa
 .axis-title{font-weight:800;color:#2d3748;font-size:13px}
 .axis-meta{font-size:12px;color:#8fa3b8;margin-bottom:5px}
 .axis-card p{font-size:13px;line-height:1.65;margin-bottom:0}
+.axis-card .axis-lens{margin-top:8px;color:#5f6b7a}
 .axis-score{margin:8px 0 8px}
 .axis-score[hidden]{display:none}
 .axis-score-labels{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#718096;margin-bottom:4px}
@@ -39,6 +40,9 @@ body{margin:0;background:#edeae6;color:#2d3748;font-family:-apple-system,BlinkMa
 .manual-list{display:grid;gap:10px}
 .manual-item{padding:14px;border:1px solid #e2e0dc;border-radius:8px;background:#fff}
 .manual-title{font-weight:800;font-size:14px;color:#2d3748;margin-bottom:4px}
+.theory-note{padding:14px 16px;margin:14px 0;background:#f7f6f4;border:1px solid #e2e0dc;border-radius:8px}
+.theory-note strong{display:block;font-size:13px;color:#2d3748;margin-bottom:4px}
+.theory-note p{font-size:13px;line-height:1.7;margin:0;color:#5f6b7a}
 .match-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;padding:12px 14px;border-radius:8px}
 .match-heading span{font-size:12px;font-weight:800}
 .match-heading strong{font-size:15px}
@@ -56,7 +60,7 @@ a{color:inherit}
 <main class="page">
   <article class="report">
     <header class="hero">
-      <div class="brand">HLTI 婚恋底层逻辑精算报告</div>
+      <div class="brand">HLTI 亲密关系操作系统报告</div>
       <h1>守夜人</h1>
       <div class="code">RIAS</div>
       <p class="oneliner">嘴上说不需要任何人，转头默默守了一整夜。</p>
@@ -69,6 +73,11 @@ a{color:inherit}
         <h2>你的关系操作系统</h2>
       </div>
 
+
+    <div class="theory-note">
+      <strong>非诊断说明</strong>
+      <p>HLTI 描述的是亲密关系里的操作偏好，不是心理诊断。它关心的是你在钱、边界、冲突和成长四类压力下，会优先启动哪套保护系统。</p>
+    </div>
       <p>你表面独立，内心却有很深的守护欲。你不喜欢把爱说得太满，也不愿意显得自己离不开谁，可一旦认定某个人重要，你会在行动里默默站很久。你会记得对方的难处，替对方兜住现实风险，也在冲突后努力维持关系的温度，只是你的表达常常很克制。你害怕过度依赖，所以宁愿用冷静、沉默和距离保护自己；可你又真的在意连接，不能完全做到抽离。于是你容易变成那个嘴上说没关系、背后守到最后的人。你的盲点是，以为行动足够明显，对方自然会懂。但亲密关系不能全靠猜，克制太久会被误读成冷漠，深情太隐蔽也会变成单向消耗。你要练习把“我在”说出口，把照顾配上说明，让值得的人真正知道自己被你选择了。当你把沉默里的爱翻译出来，关系才不会把你的守护误会成退场。</p>
       <p>用行动代替表达，用克制代替索取。你会站在别人看不见的位置，把重要的人照顾好。</p>
       <div class="axis-grid">
@@ -83,6 +92,7 @@ a{color:inherit}
               <div class="axis-score-percent"></div>
             </div>
             <p>你会优先确认钱、责任、资源和风险是否可控。对你来说，现实条件不是俗气，而是关系能否长期运行的地基。</p>
+            <p class="axis-lens"><strong>理论视角：</strong>Dyadic coping 视角会把债务、住房、照料和家庭风险看成伴侣共同压力源；你敏感的不是钱本身，而是压力进入关系后有没有被共同识别和共同承担。</p>
           </div>
         </div>
         <div class="axis-card" data-left="I" data-right="C">
@@ -96,6 +106,7 @@ a{color:inherit}
               <div class="axis-score-percent"></div>
             </div>
             <p>你需要亲密，但不喜欢亲密变成互相吞没。关系越重要，你越需要保留清晰边界、独立空间和可自我决定的余地。</p>
+            <p class="axis-lens"><strong>理论视角：</strong>边界清晰并不等于疏离。它更接近自我分化能力：我能和你亲近，也能保留自己的判断、节奏和心理空间。</p>
           </div>
         </div>
         <div class="axis-card" data-left="A" data-right="L">
@@ -109,6 +120,7 @@ a{color:inherit}
               <div class="axis-score-percent"></div>
             </div>
             <p>关系出现裂缝时，你会先确认连接还在不在。你相信人先被接住，问题才有机会真正被解决。</p>
+            <p class="axis-lens"><strong>理论视角：</strong>Gottman 的连接邀请视角能解释你的敏感：你在意的不是一句安慰，而是对方有没有转向你、回应你、让你感到关系仍然站在一起。</p>
           </div>
         </div>
         <div class="axis-card" data-left="S" data-right="D">
@@ -122,6 +134,7 @@ a{color:inherit}
               <div class="axis-score-percent"></div>
             </div>
             <p>你重视长期、稳定、确定和可依赖。对你来说，能一起把日子过稳，本身就是关系里很高级的能力。</p>
+            <p class="axis-lens"><strong>理论视角：</strong>稳定不是低级需求，而是关系里的安全基地。只有基本盘可依赖，很多人才能从容处理冲突、压力和长期承诺。</p>
           </div>
         </div></div>
 
@@ -135,7 +148,14 @@ a{color:inherit}
       </div>
 
       <p>你在关系裂缝里会先寻找连接、回应和被接住的感觉。这个模式并不是矫情，而是你需要确认关系还在，才有力气继续谈问题。</p><p>同时，你对边界非常敏感。别人越急着进入你的世界，你越需要确认自己还有选择权。</p>
-      <p><strong>专业翻译：</strong>这里借用 EFT / 依恋视角，但不把你诊断成某种类型。它描述的是你在压力下会先修复事实，还是先修复连接。</p>
+    <div class="theory-note">
+      <strong>连接视角</strong>
+      <p>EFT / 依恋取向伴侣治疗的价值，不是给你贴“焦虑”或“敏感”的标签，而是看见你在压力下如何保护连接。你会先修复情绪，是因为连接恢复后才更容易继续谈事实。</p>
+    </div>
+    <div class="theory-note">
+      <strong>回应视角</strong>
+      <p>感知伴侣回应视角提醒：真正让人安心的不是对方做了多少，而是你是否感到自己被理解、被确认、被关心。</p>
+    </div>
 
     </section>
 
@@ -150,6 +170,7 @@ a{color:inherit}
     <div class="script-card">
       <div class="script-title">想靠近但怕被吞没</div>
       <p>你需要被回应，也需要保留边界。你会希望对方看见你的感受，但又不希望对方用靠近来控制你。</p>
+      <p><strong>理论视角：</strong>EFT 会把这看成连接需求和边界保护同时启动。你并不是矛盾，而是两个保护系统都在抢方向盘。</p>
       <p><strong>冲突预警：</strong>高危时容易出现忽近忽远：一边想确认爱，一边又害怕对方越界。</p>
       <p><strong>修复方向：</strong>你的关系修复要从“稳定里有回应”开始。稳定不是沉默忍耐，而是双方都知道怎样让关系回到可依赖状态。</p>
     </div>
@@ -169,6 +190,11 @@ a{color:inherit}
       <h3>深层盲点展开</h3>
       <p>你的依恋系统是靠近和撤退并存。你需要连接，但不想被看穿；你想被需要，但不想显得脆弱。长期关系里，你最需要学习的不是更爱，而是更清楚地让对方知道你在爱。</p>
 
+    <div class="theory-note">
+      <strong>盲区机制</strong>
+      <p>盲区通常不是缺点，而是保护策略过度启动：你越想用最熟悉的方式保住安全，越可能忽略伴侣正在索要另一种同样重要的安全。</p>
+    </div>
+
     </section>
 
 
@@ -178,24 +204,31 @@ a{color:inherit}
         <h2>你的伴侣使用说明</h2>
       </div>
 
-      <div class="manual-list">
-    <div class="manual-item">
-      <div class="manual-title">谈钱和风险</div>
-      <p>和你谈钱、家庭责任或重大计划时，最好先把事实、预算、风险和底线说清楚。</p>
+
+    <div class="theory-note">
+      <strong>回应原则</strong>
+      <p>伴侣最需要知道的不是如何讨好你，而是如何让你感觉被理解、被确认、被关心。具体到行为，就是先用对你的系统能接收的方式靠近。</p>
     </div>
-    <div class="manual-item">
-      <div class="manual-title">谈家庭和边界</div>
-      <p>靠近你时要尊重许可感。不要用爱、家人或责任逼你交出边界。</p>
+
+    <div class="manual-list">
+
+        <div class="manual-item">
+          <div class="manual-title">谈钱和风险</div>
+          <p>和你谈钱、家庭责任或重大计划时，最好先把事实、预算、风险和底线说清楚，再谈感受和期待。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">谈家庭和边界</div>
+          <p>靠近你时要尊重许可感。不要用爱、家人或责任逼你交出边界。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">吵架和修复</div>
+          <p>和你吵架后，不要只讲道理。先表达在乎、先恢复连接，你才更愿意继续谈问题。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">长期计划</div>
+          <p>推进变化前，需要让你看到安全垫、节奏和退路。你不是拒绝成长，而是不想拿关系基本盘去冒险。</p>
+        </div>
     </div>
-    <div class="manual-item">
-      <div class="manual-title">吵架和修复</div>
-      <p>和你吵架后，不要只讲道理。先表达在乎、先恢复连接，你才更愿意继续谈问题。</p>
-    </div>
-    <div class="manual-item">
-      <div class="manual-title">长期计划</div>
-      <p>推进变化前，需要让你看到安全垫、节奏和退路。你不是拒绝成长，而是不想拿关系基本盘去冒险。</p>
-    </div></div>
-      <p><strong>共同压力提醒：</strong>钱、父母、异地、失业、育儿和照料都不是单人事件。真正成熟的关系，要把压力变成两个人共同识别、共同分担、共同修复的任务。</p>
 
     </section>
 
@@ -203,17 +236,128 @@ a{color:inherit}
     <section class="module">
       <div class="module-head">
         <span>06</span>
-        <h2>最适配人格深度解析</h2>
+        <h2>共同压力与决策地图</h2>
+      </div>
+
+
+    <div class="theory-note">
+      <strong>共同压力视角</strong>
+      <p>Dyadic coping 会把债务、失业、异地、父母照料、疾病和育儿都看成伴侣共同事件。重点不是谁更辛苦，而是两个人能否共同命名压力、分担压力，并给彼此恢复空间。</p>
+    </div>
+
+    <div class="manual-list">
+
+        <div class="manual-item">
+          <div class="manual-title">钱与风险进入关系时</div>
+          <p>你需要先把金额、责任、最坏情况和可承受底线说清楚。对你来说，模糊会放大压力。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">家庭与照料进入关系时</div>
+          <p>你会先确认小家庭边界是否被尊重。你不是不愿意帮忙，而是不希望帮助变成长期吞没。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">压力下如何恢复沟通</div>
+          <p>你更需要确认彼此还在同一边。只要连接感断掉，方案再漂亮也很难被你接收。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">长期决策如何不失衡</div>
+          <p>重大变化最好带着安全垫、节奏和退路推进。稳定不是拖后腿，而是让关系有恢复能力。</p>
+        </div>
+    </div>
+    </section>
+
+
+    <section class="module">
+      <div class="module-head">
+        <span>07</span>
+        <h2>关系成长与自我扩张</h2>
+      </div>
+
+
+    <div class="theory-note">
+      <strong>自我扩张视角</strong>
+      <p>Self-expansion 研究提醒我们，亲密关系不只提供陪伴，也会影响一个人能否获得新的经验、能力和身份。S 偏向先保护安全基地，D 偏向先寻找共同扩张。</p>
+    </div>
+
+    <div class="manual-list">
+
+        <div class="manual-item">
+          <div class="manual-title">你的稳定需求</div>
+          <p>你需要关系有可依赖的节奏、承诺和日常秩序。对你来说，能把日子过稳，本身就是高级能力。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">容易被误读的地方</div>
+          <p>别人可能把你理解成保守或不想成长，但更准确的说法是：你不愿意用关系基本盘去换短期刺激。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">可持续做法</div>
+          <p>在稳定里加入小剂量新经验。变化不必一次推翻生活，可以从每月一个共同体验、一个共同计划开始。</p>
+        </div>
+    </div>
+    </section>
+
+
+    <section class="module">
+      <div class="module-head">
+        <span>08</span>
+        <h2>最适配组合深度解析</h2>
       </div>
 
     <div class="match-heading best">
-      <span>天选之人</span>
+      <span>最适配组合</span>
       <strong>野心家 ECLD</strong>
     </div>
     <h3>为什么你会被 TA 吸引</h3>
     <p>TA 的直接和外放能破解你的沉默。TA 会主动靠近、逼你表达，而你的克制深情也能成为 TA 征服世界后的停靠点。</p>
-    <h3>TA 的人格解析</h3>
-    <p>你是高目标、高能量、高期待的人。你渴望好的生活版本，也希望伴侣和关系能跟上你的上升速度。对你来说，爱不是躺在稳定里慢慢消耗，而是一起看更大的世界、拿更好的结果、进入更有可能性的阶段。你有感染力，擅长把关系从日常惯性里拉出来，也能给伴侣带来野心和方向感。很多人会被你的生命力吸引，因为你像一个不断更新的未来。可你的盲点是，很容易把“平稳”看成“停滞”，把伴侣的慢节奏看成不够上进。你越想把关系推向更高版本，对方越可能感觉自己像一个被优化的项目。你需要学会分辨共同成长和单方面改造。好的野心不是永远向前冲，而是两个人都知道为什么出发，也允许彼此在某些阶段停下来喘口气。当你愿意放慢一点，关系里的热望才不会变成对彼此的追赶。</p>
+
+    <div class="theory-note">
+      <strong>适配视角</strong>
+      <p>最适配不是四维完全一致，而是差异能否变成系统增益。感知伴侣回应负责让人觉得被看见，自我扩张负责让关系继续生长。</p>
+    </div>
+    <h3>匹配度主要体现在哪些方面</h3>
+
+    <div class="manual-list">
+
+        <div class="manual-item">
+          <div class="manual-title">钱、资源和现实压力</div>
+          <p>一个负责把现实风险摆上桌，一个负责提醒关系里的人不能被数字吞掉。互补成立的前提，是风险和感受都被认真对待。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">家庭、边界和责任分工</div>
+          <p>一个更会经营共同体，一个更会守住小家庭边界。互补成立的前提，是照料责任和私人空间都有明确规则。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">吵架、修复和连接回应</div>
+          <p>一个擅长把问题讲清，一个擅长把人接住。互补成立的前提，是先约定顺序：先安抚还是先复盘，不要临场互相指责。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">稳定、成长和长期节奏</div>
+          <p>一个提供安全基地，一个提供扩张动力。互补成立的前提，是变化有节奏，稳定不等于停滞。</p>
+        </div>
+    </div>
+    <h3>可能出现的高光场景</h3>
+
+    <div class="manual-list">
+
+        <div class="manual-item">
+          <div class="manual-title">做重大决定时</div>
+          <p>你们能形成双重校验：一个人看风险，一个人看意义。适合一起处理买房、投资、职业选择、家庭大额支出这类复杂决策。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">遇到家庭压力时</div>
+          <p>你们一个补生态经营，一个补边界保护。处理父母照料、亲友介入、信息共享时，只要提前分工，反而能互相兜底。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">吵架后修复时</div>
+          <p>你们能同时覆盖“人要被接住”和“事要被讲清”。关键是别争谁的顺序更正确，而是把两个步骤都完成。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">长期生活里</div>
+          <p>你们可以一个负责安全基地，一个负责生命扩张。适合把稳定计划和共同新经验同时放进关系日程。</p>
+        </div>
+    </div>
+    <h3>TA 的简版系统</h3>
+    <p>E 情感意义雷达 / C 共同体生态 / L 逻辑修复 / D 共同演化</p>
     <h3>相处关键</h3>
     <p>真正互补不等于自动合拍。你们要练习把差异翻译成各自想保护的东西：一个人可能在保护现实，一个人在保护感受；一个人在保护边界，一个人在保护连接。</p>
     </section>
@@ -221,27 +365,134 @@ a{color:inherit}
 
     <section class="module">
       <div class="module-head">
-        <span>07</span>
-        <h2>高危人格避雷图谱</h2>
+        <span>09</span>
+        <h2>摩擦阻力最大组合</h2>
       </div>
 
     <div class="match-heading worst">
-      <span>高危人格</span>
+      <span>摩擦阻力最大</span>
       <strong>旷野 EILD</strong>
     </div>
-    <h3>危险性在哪里</h3>
+    <h3>为什么不匹配</h3>
     <p>TA 的沉默可能是不在乎，你的沉默却是太在乎。你容易守着一个不会回头的人，把深情演成独角戏。</p>
-    <h3>TA 的人格解析</h3>
-    <p>你最怕被定义，也最讨厌关系变成一套固定角色。你重视体验、空间、自由和自我主权，喜欢保留随时转身的能力。你可以心动，可以靠近，可以在某些瞬间非常真诚，但一旦对方开始要求你稳定交代、进入模板、扮演合格伴侣，你的逃离系统就会立刻启动。你的魅力在于流动、鲜活、不被驯化，很多人会因为你看见另一种人生可能。可你的盲点是，把所有牵挂都误读成束缚，把所有期待都误读成控制。你以为自由就是不被任何人影响，但如果你永远只会离开，其实也是被逃离模式支配。你不需要变成传统意义上的安稳伴侣，但需要学会把边界说清楚，而不是用消失解决压力。真正的自由，是你知道自己可以走，却仍能选择留下。当你愿意说明自己的去留，别人才能靠近你，而不是只能追逐你。</p>
-    <h3>早期识别信号</h3>
+
+    <div class="theory-note">
+      <strong>避雷视角</strong>
+      <p>这里不是给某类人定罪，而是识别你们两套关系操作系统之间的摩擦力。喜欢可以制造吸引，但长期相处靠的是冲突能否被修复、压力能否被共同承担。</p>
+    </div>
+    <h3>摩擦主要体现在哪些方面</h3>
+
+    <div class="manual-list">
+
+        <div class="manual-item">
+          <div class="manual-title">钱、资源和现实压力</div>
+          <p>一个觉得先算清才安全，一个觉得先确认态度才安全。长期下来，很容易变成“你太冷”和“你太情绪化”的互相误读。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">家庭、边界和责任分工</div>
+          <p>你们都很重视主权和空间，但也可能把独立推到孤立。摩擦会出现在谁都不愿先开口求助，关系慢慢变成两座并排的岛。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">吵架、修复和连接回应</div>
+          <p>一个要事实闭环，一个要情绪回应。长期下来，很容易形成追问-退缩或批评-防御：越想修复，越像攻击。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">稳定、成长和长期节奏</div>
+          <p>一个要可依赖的基本盘，一个要持续扩张的生命力。长期下来，一个觉得对方折腾，一个觉得对方停滞。</p>
+        </div>
+    </div>
+    <h3>长期关系里可能出现的问题</h3>
+
+    <div class="manual-list">
+
+        <div class="manual-item">
+          <div class="manual-title">钱和风险会变成态度审判</div>
+          <p>一方觉得“你不算清就是不负责”，另一方觉得“你只算账就是不爱我”。越到买房、债务、失业、投资这类节点，越容易把事情升级成对人的否定。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">家庭边界会反复爆雷</div>
+          <p>同向并不一定轻松。两个共同体型可能一起过度卷入家庭；两个边界型可能一起回避照料责任，直到压力集中爆发。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">冲突会进入负循环</div>
+          <p>一个越要复盘，另一个越觉得没被爱；一个越要靠近，另一个越觉得被逼迫。典型结果是追问-退缩、批评-防御、冷处理反复出现。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">长期节奏会互相消耗</div>
+          <p>一方想把生活过稳，另一方想不断升级。几年后，稳定的一方会觉得对方永远不满足，成长的一方会觉得自己被拖住。</p>
+        </div>
+    </div>
+    <h3>如果你非常喜欢 TA，需要做什么</h3>
+
+    <div class="theory-note">
+      <strong>先说结论</strong>
+      <p>这类组合建议尽量避免直接进入高承诺关系。如果已经非常喜欢，至少要先完成下面这些调整，再判断值不值得继续投入。</p>
+    </div>
+
+    <div class="manual-list">
+
+        <div class="manual-item">
+          <div class="manual-title">先建立不可跳过的沟通顺序</div>
+          <p>把“先安抚 10 分钟，再复盘事实”或“先暂停 30 分钟，约定几点回来谈”写成规则。没有顺序，就会每次都争谁更合理。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">把钱和家庭做成书面规则</div>
+          <p>不要只靠临场善意。预算上限、家庭介入边界、照料责任、信息共享范围，都需要提前写下来。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">给彼此一个翻译句式</div>
+          <p>练习把指责改成需求：不要说“你就是不靠谱/不爱我”，改成“这件事让我需要现实安全/情感确认/边界/共同目标”。先翻译，再讨论。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">设置止损观察期</div>
+          <p>如果 30 到 60 天内，双方都不愿为这套规则做稳定改变，就不要用喜欢硬撑长期关系。喜欢可以很强，但摩擦力会更强。</p>
+        </div>
+    </div>
+    <h3>TA 的简版系统</h3>
+    <p>E 情感意义雷达 / I 主权边界 / L 逻辑修复 / D 共同演化</p>
+    <h3>早期识别与降损信号</h3>
     <p>早期信号是：你发现自己一直在解释、证明、等待或消耗，却很少真的变得更安心。遇到这种状态，不要急着判定谁对谁错，先看这段关系是否长期触发你的核心防御。</p>
+    </section>
+
+
+    <section class="module">
+      <div class="module-head">
+        <span>10</span>
+        <h2>30 天微修复练习</h2>
+      </div>
+
+
+    <div class="theory-note">
+      <strong>行动原则</strong>
+      <p>这不是治疗处方，而是把理论转成可执行的关系练习：先命名压力，再保护连接，最后把差异翻译成具体行为。</p>
+    </div>
+
+    <div class="manual-list">
+
+        <div class="manual-item">
+          <div class="manual-title">第 1 周：重写一次重大分歧</div>
+          <p>选一个钱或风险议题，写下事实、最坏情况、可承受底线，再补一列“这件事里我需要的情感回应”。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">第 2 周：画出边界地图</div>
+          <p>写清三条可协商边界和三条不可协商边界，并用“我需要”表达，而不是用突然撤离表达。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">第 3 周：建立冲突暂停规则</div>
+          <p>冲突中先做连接回应：例如“我还在，我想解决，只是现在很受伤”。先恢复安全感，再进入复盘。</p>
+        </div>
+        <div class="manual-item">
+          <div class="manual-title">第 4 周：安排一次关系升级</div>
+          <p>做一次稳定维护：共同整理预算、家务、照料或未来 3 个月计划，让关系重新回到可依赖状态。</p>
+        </div>
+    </div>
     </section>
 
     <section class="closing">
       <h2>关系回响</h2>
       <p>你不是没有爱，只是太擅长把爱藏起来。可是值得的人不该靠猜来确认你，TA 应该被你亲口邀请进来。</p>
       <img class="qr" src="qrcode.png" alt="HLTI 测试二维码">
-      <div class="footer-note">扫码测你的婚恋底层代码</div>
+      <div class="footer-note">扫码测你的亲密关系操作系统</div>
     </section>
   </article>
 </main>
