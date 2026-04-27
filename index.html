@@ -73,6 +73,36 @@
         .section-content p:last-child {
             margin-bottom: 0;
         }
+        .report-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .report-item {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 16px;
+            border-left: 3px solid #6b7b8d;
+        }
+        .report-item .num {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #8fa3b8;
+            margin-bottom: 6px;
+        }
+        .report-item strong {
+            display: block;
+            font-size: 15px;
+            color: #2d3748;
+            margin-bottom: 6px;
+        }
+        .report-item p {
+            font-size: 13px;
+            color: #718096;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
         .highlight {
             background: #fef3c7;
             padding: 2px 6px;
@@ -154,6 +184,7 @@
             .header h1 { font-size: 26px; letter-spacing: 4px; }
             .content { padding: 35px 25px; }
             .dimensions { grid-template-columns: 1fr; gap: 15px; }
+            .report-list { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -202,11 +233,57 @@
 
             <div class="section">
                 <h3 class="section-title">你将获得什么？</h3>
-                <div class="section-content">
-                    <p>✨ <strong>你的专属人格类型</strong> - 深度解析你的关系模式和核心特质</p>
-                    <p>💡 <strong>优势与盲区</strong> - 了解你在关系中的闪光点和成长空间</p>
-                    <p>🤝 <strong>冲突剧本</strong> - 拆解你在关系中最容易陷入的负面互动模式</p>
-                    <p>📈 <strong>成长建议</strong> - 针对你的类型，提供实用的关系经营策略</p>
+                <div class="report-list">
+                    <div class="report-item">
+                        <span class="num">01</span>
+                        <strong>你的关系操作系统</strong>
+                        <p>看清你的四维底层代码，以及它如何驱动你在关系里的安全感和选择。</p>
+                    </div>
+                    <div class="report-item">
+                        <span class="num">02</span>
+                        <strong>你的依恋与连接模式</strong>
+                        <p>理解你如何靠近、退后、确认爱，以及什么样的回应会让你真正安心。</p>
+                    </div>
+                    <div class="report-item">
+                        <span class="num">03</span>
+                        <strong>你的典型冲突剧本</strong>
+                        <p>拆解你在争执中最容易启动的互动循环，提前识别关系里的卡点。</p>
+                    </div>
+                    <div class="report-item">
+                        <span class="num">04</span>
+                        <strong>你的亲密关系盲区</strong>
+                        <p>指出你最容易忽略的致命模式，以及它为什么会在压力下反复出现。</p>
+                    </div>
+                    <div class="report-item">
+                        <span class="num">05</span>
+                        <strong>你的伴侣使用说明</strong>
+                        <p>给伴侣一份可执行的靠近方式：怎么沟通、怎么安抚、怎么避免误伤你。</p>
+                    </div>
+                    <div class="report-item">
+                        <span class="num">06</span>
+                        <strong>共同压力与决策地图</strong>
+                        <p>把钱、父母、工作、异地等现实压力放进伴侣系统里一起看。</p>
+                    </div>
+                    <div class="report-item">
+                        <span class="num">07</span>
+                        <strong>关系成长与自我扩张</strong>
+                        <p>找到你适合的成长节奏：稳定、升级、探索和长期建设如何平衡。</p>
+                    </div>
+                    <div class="report-item">
+                        <span class="num">08</span>
+                        <strong>最适配组合深度解析</strong>
+                        <p>说明谁最容易补上你的缺口，以及这类组合如何把好牌打好。</p>
+                    </div>
+                    <div class="report-item">
+                        <span class="num">09</span>
+                        <strong>摩擦阻力最大组合</strong>
+                        <p>识别最容易触发你防御系统的类型，提前知道风险在哪里。</p>
+                    </div>
+                    <div class="report-item">
+                        <span class="num">10</span>
+                        <strong>匹配度排行榜</strong>
+                        <p>查看 16 型关系组合的适配排序，快速定位天选、高潜和高危关系。</p>
+                    </div>
                 </div>
             </div>
 

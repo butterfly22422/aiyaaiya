@@ -130,6 +130,29 @@
             text-align: center;
             margin-bottom: 20px;
         }
+        .report-includes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .include-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 38px;
+            padding: 9px 10px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.07);
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        .include-index {
+            flex: 0 0 auto;
+            font-size: 10px;
+            color: rgba(255,255,255,0.65);
+            letter-spacing: 1px;
+        }
         .pay-btn {
             display: block;
             width: 100%;
@@ -158,6 +181,7 @@
             margin-top: -4px;
             margin-bottom: 12px;
         }
+        .is-hidden { display: none !important; }
         .risk-high { color: #c53030; }
         .risk-low { color: #38a169; }
         .risk-mid { color: #d69e2e; }
@@ -213,6 +237,9 @@
         }
         .teaser-match-tag.best { background: #e6f4ea; color: #38a169; }
         .teaser-match-tag.worst { background: #fde8e8; color: #c53030; }
+        @media (max-width: 480px) {
+            .report-includes { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -258,19 +285,31 @@
                 <div class="teaser-lock" id="lockWorst">🔒 解锁完整报告查看</div>
             </div>
             <div class="pay-section" id="paySection">
-                <div class="pay-title">解锁完整关系操作系统报告</div>
-                <div class="pay-subtitle">底层代码 + 连接模式 + 冲突剧本</div>
+                <div class="pay-title">领取完整关系操作系统报告</div>
+                <div class="pay-subtitle">完整报告包含 10 个核心结论，当前小范围测试统一通过微信领取</div>
+                <div class="report-includes" aria-label="完整报告包含内容">
+                    <div class="include-item"><span class="include-index">01</span><span>你的关系操作系统</span></div>
+                    <div class="include-item"><span class="include-index">02</span><span>你的依恋与连接模式</span></div>
+                    <div class="include-item"><span class="include-index">03</span><span>你的典型冲突剧本</span></div>
+                    <div class="include-item"><span class="include-index">04</span><span>你的亲密关系盲区</span></div>
+                    <div class="include-item"><span class="include-index">05</span><span>你的伴侣使用说明</span></div>
+                    <div class="include-item"><span class="include-index">06</span><span>共同压力与决策地图</span></div>
+                    <div class="include-item"><span class="include-index">07</span><span>关系成长与自我扩张</span></div>
+                    <div class="include-item"><span class="include-index">08</span><span>最适配组合深度解析</span></div>
+                    <div class="include-item"><span class="include-index">09</span><span>摩擦阻力最大组合</span></div>
+                    <div class="include-item"><span class="include-index">10</span><span>匹配度排行榜</span></div>
+                </div>
                 <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:18px 16px;margin-bottom:14px;">
-                    <div style="font-size:14px;font-weight:600;margin-bottom:4px;">¥9.9 — 加微信领取深度报告</div>
+                    <div style="font-size:14px;font-weight:600;margin-bottom:4px;">加微信领取深度报告</div>
                     <div style="font-size:11px;opacity:0.5;margin-bottom:12px;">长按识别二维码，添加分析师微信，发送你的编码即可领取</div>
                     <img src="wechat-qr.png" alt="微信二维码" style="display:block;width:160px;height:auto;max-height:220px;object-fit:contain;border-radius:8px;margin:0 auto 8px;">
                     <div style="font-size:12px;opacity:0.6;text-align:center;">添加后发送编码「<span id="qrCode2" style="font-weight:700;letter-spacing:2px;"></span>」领取报告</div>
                 </div>
-                <div class="pay-or">— 或 —</div>
-                <button class="pay-btn premium" onclick="handlePay(19.9)">
+                <div class="pay-or is-hidden">— 或 —</div>
+                <button class="pay-btn premium is-hidden" onclick="handlePay(19.9)" aria-hidden="true" tabindex="-1">
                     ¥19.9 — 查看完整关系报告
                 </button>
-                <div class="pay-detail">支付后立即查看完整深度报告</div>
+                <div class="pay-detail is-hidden">支付后立即查看完整深度报告</div>
             </div>
         </div>
     </div>
