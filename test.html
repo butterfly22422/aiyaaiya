@@ -158,50 +158,6 @@
             margin-top: -4px;
             margin-bottom: 12px;
         }
-        .merchant-section {
-            padding: 25px 30px;
-            background: #f7f6f4;
-            display: none;
-        }
-        .merchant-title {
-            font-size: 14px;
-            margin-bottom: 15px;
-            color: #4a5568;
-        }
-        .chances {
-            font-size: 13px;
-            color: #718096;
-            margin-bottom: 12px;
-        }
-        .input-box {
-            width: 100%;
-            padding: 12px;
-            border: 1.5px solid #e2e0dc;
-            border-radius: 8px;
-            font-size: 16px;
-            text-transform: uppercase;
-            margin-bottom: 12px;
-            background: #fff;
-        }
-        .sim-btn {
-            width: 100%;
-            padding: 12px;
-            background: #2d3748;
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            font-size: 14px;
-            cursor: pointer;
-        }
-        .sim-result {
-            margin-top: 15px;
-            padding: 18px;
-            background: #fff;
-            border-left: 3px solid #6b7b8d;
-            display: none;
-            font-size: 14px;
-            line-height: 1.6;
-        }
         .risk-high { color: #c53030; }
         .risk-low { color: #38a169; }
         .risk-mid { color: #d69e2e; }
@@ -303,25 +259,18 @@
             </div>
             <div class="pay-section" id="paySection">
                 <div class="pay-title">解锁完整关系操作系统报告</div>
-                <div class="pay-subtitle">底层代码 + 连接模式 + 冲突剧本 + 匹配推演</div>
+                <div class="pay-subtitle">底层代码 + 连接模式 + 冲突剧本</div>
                 <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:18px 16px;margin-bottom:14px;">
-                    <div style="font-size:14px;font-weight:600;margin-bottom:4px;">¥9.9 — 加微信领取深度报告 + 1次匹配推演</div>
+                    <div style="font-size:14px;font-weight:600;margin-bottom:4px;">¥9.9 — 加微信领取深度报告</div>
                     <div style="font-size:11px;opacity:0.5;margin-bottom:12px;">长按识别二维码，添加分析师微信，发送你的编码即可领取</div>
                     <img src="wechat-qr.png" alt="微信二维码" style="display:block;width:160px;height:auto;max-height:220px;object-fit:contain;border-radius:8px;margin:0 auto 8px;">
                     <div style="font-size:12px;opacity:0.6;text-align:center;">添加后发送编码「<span id="qrCode2" style="font-weight:700;letter-spacing:2px;"></span>」领取报告</div>
                 </div>
                 <div class="pay-or">— 或 —</div>
                 <button class="pay-btn premium" onclick="handlePay(19.9)">
-                    ¥19.9 — 查看完整关系报告 + 3次匹配推演
+                    ¥19.9 — 查看完整关系报告
                 </button>
                 <div class="pay-detail">支付后立即查看完整深度报告</div>
-            </div>
-            <div class="merchant-section" id="merchantSection">
-                <div class="merchant-title">输入对方底层代码进行推演</div>
-                <div class="chances">剩余推演次数：<span id="chanceCount">3</span></div>
-                <input type="text" class="input-box" id="partnerInput" placeholder="输入对方编码 如 RILD" maxlength="4">
-                <button class="sim-btn" onclick="runSimulation()">开始推演</button>
-                <div class="sim-result" id="simResult"></div>
             </div>
         </div>
     </div>
@@ -384,7 +333,6 @@ function track(name,data){
 const opposite = {R:"E",E:"R",C:"I",I:"C",L:"A",A:"L",S:"D",D:"S"};
 let scores = {R:0,E:0,C:0,I:0,L:0,A:0,S:0,D:0};
 let current = 0;
-let chances = 0;
 
 function shuffle(arr){
   for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
@@ -456,7 +404,6 @@ renderQuestion();
 
 function handlePay(price){
   track("pay_click",{price:price});
-  chances = 3;
   alert("模拟支付 ¥"+price+" 成功（测试环境）");
   openFullReport();
 }
@@ -513,39 +460,6 @@ function backFromWechat(){
   document.getElementById("paySection").style.display = "block";
 }
 
-function runSimulation(){
-  if(chances <= 0){alert("推演次数已用完");return;}
-  const input = document.getElementById("partnerInput").value.toUpperCase().trim();
-  if(input.length !== 4 || !personalities[input]){
-    alert("请输入有效的4位编码（如 RILD）");return;
-  }
-  chances--;
-  document.getElementById("chanceCount").textContent = chances;
-  const myCode = getCode();
-  const me = personalities[myCode];
-  const them = personalities[input];
-  let match = 0;
-  for(let i=0;i<4;i++) if(myCode[i]===input[i]) match++;
-  const pct = Math.round(match/4*100);
-  let risk, cls;
-  if(pct >= 75){risk="低风险";cls="risk-low";}
-  else if(pct >= 50){risk="中风险";cls="risk-mid";}
-  else{risk="高风险";cls="risk-high";}
-
-  const conflicts = [];
-  const dimNames = {R:"资产观",E:"资产观",C:"边界观",I:"边界观",L:"危机处理",A:"危机处理",S:"演化观",D:"演化观"};
-  for(let i=0;i<4;i++){
-    if(myCode[i]!==input[i]) conflicts.push(dimNames[myCode[i]]);
-  }
-
-  const res = document.getElementById("simResult");
-  res.style.display = "block";
-  res.innerHTML = `<strong>你（${myCode} ${me.name}）× 对方（${input} ${them.name}）</strong><br><br>
-    维度契合度：<span class="${cls}">${pct}%（${risk}）</span><br><br>
-    ${conflicts.length ? "冲突维度："+conflicts.join("、")+"<br><br>" : ""}
-    <strong>你的致命盲点：</strong>${me.blind}<br>
-    <strong>对方的致命盲点：</strong>${them.blind}`;
-}
 </script>
 </body>
 </html>
