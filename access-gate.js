@@ -2,7 +2,18 @@
   const script = document.currentScript;
   const mode = script?.dataset.accessMode || "entry";
   const storageKey = "hlti_inner_test_access";
-  const accessCodes = ["HLTI2026"];
+  const accessCodes = [
+    "HLTI-A7K3Q9",
+    "HLTI-M2V8C4",
+    "HLTI-R5X6P2",
+    "HLTI-Y9D4L7",
+    "HLTI-N6T8S3",
+    "HLTI-C3Q7W5",
+    "HLTI-E4Z9H6",
+    "HLTI-J8B3F7",
+    "HLTI-P2L6N9",
+    "HLTI-S5G4K8"
+  ];
   let pendingHref = "";
 
   const normalizeCode = value => (value || "").trim().toUpperCase().replace(/\s+/g, "");
