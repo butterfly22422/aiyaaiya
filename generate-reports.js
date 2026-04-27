@@ -19,7 +19,7 @@ const dimensionText = {
     title: "R 现实风险雷达",
     axis: "资产与欲求",
     body: "你会优先确认钱、责任、资源和风险是否可控。对你来说，现实条件不是俗气，而是关系能否长期运行的地基。",
-    lens: "Dyadic coping 视角会把债务、住房、照料和家庭风险看成伴侣共同压力源；你敏感的不是钱本身，而是压力进入关系后有没有被共同识别和共同承担。",
+    lens: "心理学研究发现，债务、住房、照料和家庭风险都是伴侣共同面对的压力源；你敏感的不是钱本身，而是压力进入关系后有没有被共同识别和共同承担。",
     partner: "和你谈钱、家庭责任或重大计划时，最好先把事实、预算、风险和底线说清楚，再谈感受和期待。"
   },
   E: {
@@ -47,7 +47,7 @@ const dimensionText = {
     title: "L 逻辑修复",
     axis: "危机与连接",
     body: "关系出现裂缝时，你会先寻找事实、原因、责任和解决方案。你相信问题被说清楚，情绪才有真正的落点。",
-    lens: "借用 EFT 的语言，L 不是冷漠，而是先修复事实和结构；当问题可理解、可复盘、可调整时，你才更容易重新开放连接。",
+    lens: "情绪聚焦疗法认为，L 不是冷漠，而是先修复事实和结构；当问题可理解、可复盘、可调整时，你才更容易重新开放连接。",
     partner: "和你吵架后，复盘、承认问题、给出改进计划，会比空泛安慰更容易让你放下。"
   },
   A: {
@@ -68,7 +68,7 @@ const dimensionText = {
     title: "D 共同演化",
     axis: "演化与终局",
     body: "你需要关系持续带来新经验、新身份和新可能。长期关系如果只剩维持，你会感到生命力下降。",
-    lens: "Self-expansion 视角会把这解释为共同扩张生命经验的需要。D 不是不安分，而是需要关系持续打开新的能力、身份和世界。",
+    lens: "心理学研究发现，人们需要通过关系来扩张生命经验。D 不是不安分，而是需要关系持续打开新的能力、身份和世界。",
     partner: "稳定不能只靠重复。你需要共同目标、共同体验和共同升级，来确认关系还在生长。"
   }
 };
@@ -90,7 +90,7 @@ const conflictScripts = {
     title: "想靠近但怕被吞没",
     body: "你需要被回应，也需要保留边界。你会希望对方看见你的感受，但又不希望对方用靠近来控制你。",
     warning: "高危时容易出现忽近忽远：一边想确认爱，一边又害怕对方越界。",
-    lens: "EFT 会把这看成连接需求和边界保护同时启动。你并不是矛盾，而是两个保护系统都在抢方向盘。"
+    lens: "情绪聚焦疗法认为，这是连接需求和边界保护同时启动。你并不是矛盾，而是两个保护系统都在抢方向盘。"
   },
   AC: {
     title: "追问连接",
@@ -303,9 +303,9 @@ function renderConnectionMode(code) {
   const boundary = boundaryLetter === "I"
     ? "同时，你对边界非常敏感。别人越急着进入你的世界，你越需要确认自己还有选择权。"
     : "同时，你会自然地把关系放进共同体里处理。你不只关心两个人当下的感受，也关心整个系统能不能维持秩序。";
-  const lens = repairLetter === "L"
-    ? "EFT / 依恋取向伴侣治疗的价值，不是给你贴“回避”或“焦虑”的标签，而是看见你在压力下如何保护连接。你会先修复事实，是因为事实清楚后才更容易重新靠近。"
-    : "EFT / 依恋取向伴侣治疗的价值，不是给你贴“焦虑”或“敏感”的标签，而是看见你在压力下如何保护连接。你会先修复情绪，是因为连接恢复后才更容易继续谈事实。";
+  const lens = repairLetter === “L”
+    ? “情绪聚焦疗法（EFT）的价值，不是给你贴\”回避\”或\”焦虑\”的标签，而是看见你在压力下如何保护连接。你会先修复事实，是因为事实清楚后才更容易重新靠近。”
+    : “情绪聚焦疗法（EFT）的价值，不是给你贴\”焦虑\”或\”敏感\”的标签，而是看见你在压力下如何保护连接。你会先修复情绪，是因为连接恢复后才更容易继续谈事实。”;
   const response = "感知伴侣回应视角提醒：真正让人安心的不是对方做了多少，而是你是否感到自己被理解、被确认、被关心。";
   return `<p>${escapeHtml(connection)}</p><p>${escapeHtml(boundary)}</p>${theoryNote("连接视角", lens)}${theoryNote("回应视角", response)}`;
 }
@@ -352,7 +352,7 @@ function renderStressMap(code) {
     }
   ];
   return `
-    ${theoryNote("共同压力视角", "Dyadic coping 会把债务、失业、异地、父母照料、疾病和育儿都看成伴侣共同事件。重点不是谁更辛苦，而是两个人能否共同命名压力、分担压力，并给彼此恢复空间。")}
+    ${theoryNote("共同压力视角", "心理学研究发现，债务、失业、异地、父母照料、疾病和育儿都是伴侣共同面对的事件。重点不是谁更辛苦，而是两个人能否共同命名压力、分担压力，并给彼此恢复空间。")}
     ${infoCards(items)}`;
 }
 
@@ -396,13 +396,18 @@ function renderCompatibilityRanking(report, allReports) {
     const p = allReports[item.code];
     const name = p ? p.name : item.code;
     let tag = "";
-    if (item.code === report.bestCode) tag = '<span class="rank-tag best">天选之人</span>';
-    else if (item.code === report.worstCode) tag = '<span class="rank-tag worst">摩擦最大</span>';
+    let starCount = item.dims;
+    if (item.code === report.bestCode) {
+      tag = '<span class="rank-tag best">天选之人</span>';
+      starCount = 4;
+    } else if (item.code === report.worstCode) {
+      tag = '<span class="rank-tag worst">摩擦最大</span>';
+    }
     return '\n      <div class="rank-item">' +
       '<span class="rank-num">' + (i + 1) + '</span>' +
       '<span class="rank-code">' + escapeHtml(item.code) + '</span>' +
       '<span class="rank-name">' + escapeHtml(name) + '</span>' +
-      '<span class="rank-stars">' + stars(item.dims) + '</span>' +
+      '<span class="rank-stars">' + stars(starCount) + '</span>' +
       tag +
       '</div>';
   });
