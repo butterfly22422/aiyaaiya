@@ -2,6 +2,7 @@
   const script = document.currentScript;
   const mode = script?.dataset.accessMode || "entry";
   const storageKey = "hlti_inner_test_access";
+  const accessGateEnabled = false;
   const accessCodes = [
     "HLTI-A7K3Q9",
     "HLTI-M2V8C4",
@@ -15,6 +16,8 @@
     "HLTI-S5G4K8"
   ];
   let pendingHref = "";
+
+  if (!accessGateEnabled) return;
 
   const normalizeCode = value => (value || "").trim().toUpperCase().replace(/\s+/g, "");
   const hasAccess = () => sessionStorage.getItem(storageKey) === "granted";
